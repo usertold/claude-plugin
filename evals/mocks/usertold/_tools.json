@@ -2,8 +2,8 @@
  "tools": [
   {
    "name": "feedback_submit",
-   "title": "Report a UserTold problem or suggestion",
-   "description": "Sends the UserTold team a bug report or suggestion the user explicitly chose to share. A suggestion can describe what they came to UserTold to do and what would help. The report cannot be recalled. Not for feedback about the user's product. Exclude credentials, personal data, and raw private content.",
+   "title": "Send an approved report to UserTold support",
+   "description": "Sends an explicitly approved bug report or suggestion about UserTold itself to UserTold support, linked to the account. Delivery cannot be recalled. Leave out credentials, personal data and private content.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -57,7 +57,7 @@
     "additionalProperties": false
    },
    "annotations": {
-    "title": "Report a UserTold problem or suggestion",
+    "title": "Send an approved report to UserTold support",
     "readOnlyHint": false,
     "destructiveHint": true,
     "idempotentHint": false,
@@ -66,8 +66,8 @@
   },
   {
    "name": "setup_recommend",
-   "title": "Plan a user test from a product question",
-   "description": "Use when the user wants to collect feedback from their own visitors, plan interviews or usability tests with real participants, or set up UserTold. Suggests how to record a task and ask follow-up questions. Does not recruit participants, critique files, or simulate users. Returns guidance from UserTold documentation without changing projects or studies. The question and answer are not saved to recommendation history.",
+   "title": "Look up UserTold documentation",
+   "description": "Answers an explicit question about UserTold setup using product documentation. Returns guidance and sources. Does not recruit participants or change projects. The question and answer are not saved to recommendation history.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -84,7 +84,7 @@
     "additionalProperties": false
    },
    "annotations": {
-    "title": "Plan a user test from a product question",
+    "title": "Look up UserTold documentation",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
@@ -94,7 +94,7 @@
   {
    "name": "projects_list",
    "title": "Find accessible projects",
-   "description": "Lists accessible projects and their projectRef values for user tests and recordings. No reference is needed. New accounts already have a starter project. Returns 25 records per page; when truncated is true, increase offset by count.",
+   "description": "Lists accessible projects and their projectRef values, including any starter project. Returns up to 25 per page. When truncated, the next offset is the current offset plus count.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -119,7 +119,7 @@
   {
    "name": "organizations_list",
    "title": "Find accessible organizations",
-   "description": "Lists accessible organizations and their organizationRef values for projects.create. No reference is needed. Returns 25 records per page; when truncated is true, increase offset by count.",
+   "description": "Lists accessible organizations and their references, up to 25 per page. When truncated, the next offset is the current offset plus count.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -144,7 +144,7 @@
   {
    "name": "projects_create",
    "title": "Create a project",
-   "description": "Creates a private project and draft starter user test in an organization from organizations.list. Returns projectRef for later calls. Does not configure billing, members, or GitHub/Linear connections.",
+   "description": "Creates a private project with an optional starter draft in an organization. Returns its project reference. Billing, members and issue tracker settings stay unchanged.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -159,6 +159,10 @@
       "minLength": 1,
       "maxLength": 200,
       "description": "Project name"
+     },
+     "includeStarterStudy": {
+      "type": "boolean",
+      "description": "Defaults to true. Set false when saving a specific first interview with studies.create."
      },
      "handle": {
       "type": "string",
@@ -189,7 +193,7 @@
   {
    "name": "projects_get_widget_setup",
    "title": "Get the website snippet and test readiness",
-   "description": "Returns the project widget snippet, saved installation verification, and whether a user test can start. The snippet is installed once across the website; page and language rules select the active user test. Does not run a new verification.",
+   "description": "Shows the website installation snippet for a project, its last saved check and interview readiness. Does not visit the page.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -216,7 +220,7 @@
   {
    "name": "projects_verify_widget_installation",
    "title": "Check the website snippet on a page",
-   "description": "Checks the UserTold widget loader, project key, and browser security policies on a public HTTPS page. Replaces the saved verification URL and time after a passing check and preserves previous success on warnings or failures. Does not execute the app or verify microphone and screen permissions in a browser.",
+   "description": "Checks whether the interview widget is installed on a public HTTPS page by inspecting its snippet, project key and security headers. A pass replaces the saved URL and check time. Warnings and failures preserve them. Browser execution and device permissions remain unverified.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -254,7 +258,7 @@
   {
    "name": "studies_validate_script",
    "title": "Validate a user test script",
-   "description": "Validates a StudyScriptV2 before studies.create or studies.update. Returns errors or a summary of steps, goals, and modes. Does not save or activate a study; no project is required.",
+   "description": "Checks an interview script without saving it. Returns validation errors or a summary of steps, goals and modes. No project required.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -268,7 +272,7 @@
         "enum": [
          2
         ],
-        "description": "Study script contract version; use 2."
+        "description": "Script format version."
        },
        "segments": {
         "type": "array",
@@ -282,14 +286,12 @@
           "id": {
            "type": "string",
            "minLength": 1,
-           "maxLength": 100,
-           "description": "Stable segment identifier. Example: \"opening\"."
+           "maxLength": 100
           },
           "title": {
            "type": "string",
            "minLength": 1,
-           "maxLength": 300,
-           "description": "Short reviewer-facing segment title."
+           "maxLength": 300
           },
           "mode": {
            "type": "string",
@@ -299,7 +301,7 @@
             "observe"
            ],
            "maxLength": 7,
-           "description": "Segment behavior: talk conducts an interview, speak delivers fixed copy, and observe watches a participant task."
+           "description": "Talk asks questions, speak reads fixed text, observe watches a task."
           },
           "experimental_capabilities": {
            "type": "object",
@@ -307,50 +309,43 @@
            "maxProperties": 7,
            "properties": {
             "realtime_analysis": {
-             "type": "boolean",
-             "description": "Request the experimental realtime_analysis capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+             "type": "boolean"
             },
             "realtime_page_context": {
-             "type": "boolean",
-             "description": "Request the experimental realtime_page_context capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+             "type": "boolean"
             },
             "realtime_site_search": {
-             "type": "boolean",
-             "description": "Request the experimental realtime_site_search capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+             "type": "boolean"
             },
             "realtime_knowledge_query": {
-             "type": "boolean",
-             "description": "Request the experimental realtime_knowledge_query capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+             "type": "boolean"
             },
             "realtime_visual_snapshots": {
-             "type": "boolean",
-             "description": "Request the experimental realtime_visual_snapshots capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+             "type": "boolean"
             },
             "realtime_visual_guidance": {
-             "type": "boolean",
-             "description": "Request the experimental realtime_visual_guidance capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+             "type": "boolean"
             },
             "realtime_same_origin_navigation": {
-             "type": "boolean",
-             "description": "Request the experimental realtime_same_origin_navigation capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+             "type": "boolean"
             }
            },
-           "description": "Optional experimental runtime capability overrides. Omit for the stable default behavior."
+           "description": "Omit for stable defaults. True requests an experimental capability subject to availability."
           },
           "instruction": {
            "type": "string",
            "maxLength": 20000,
-           "description": "Instruction for talk or observe behavior. An observe segment requires instruction or conductor_context."
+           "description": "Task or interview instruction. Observe requires this or conductor_context."
           },
           "conductor_context": {
            "type": "string",
            "maxLength": 20000,
-           "description": "Additional private context for the interviewer or observer. An observe segment requires this or instruction."
+           "description": "Private context for the interviewer or observer."
           },
           "speak_text": {
            "type": "string",
            "maxLength": 20000,
-           "description": "Exact text delivered by a speak segment; required when mode is speak."
+           "description": "Required verbatim text for speak."
           },
           "speak_submode": {
            "type": "string",
@@ -360,17 +355,16 @@
             "speak_rich"
            ],
            "maxLength": 14,
-           "description": "Speech delivery profile: fast, balanced, or rich. Applies to speak segments."
+           "description": "Speech delivery profile."
           },
           "speak_interruptible": {
            "type": "boolean",
-           "description": "Whether the participant may interrupt a speak segment."
+           "description": "Allow interruption during speak."
           },
           "talk": {
            "type": "object",
            "additionalProperties": false,
            "maxProperties": 5,
-           "description": "Optional configuration for a talk segment.",
            "properties": {
             "research_mode": {
              "type": "string",
@@ -381,7 +375,7 @@
               "concept_reaction"
              ],
              "maxLength": 20,
-             "description": "Interview strategy: discovery, jtbd_switch, usability_debrief, or concept_reaction."
+             "description": "Interview strategy."
             },
             "on_silence": {
              "type": "string",
@@ -390,12 +384,12 @@
               "wait"
              ],
              "maxLength": 5,
-             "description": "What happens when the participant does not answer aloud. watch (default): one spoken check-in, then the interviewer stops asking and watches quietly. wait: keep waiting for a spoken answer until the segment completes or reaches max_duration_s."
+             "description": "watch (default) checks once then observes quietly. wait keeps listening until completion or timeout."
             },
             "system_prompt": {
              "type": "string",
              "maxLength": 20000,
-             "description": "Optional segment-specific interviewer instructions appended to the Study defaults."
+             "description": "Appended to default interviewer instructions."
             },
             "tools": {
              "type": "array",
@@ -413,25 +407,23 @@
                    "function"
                   ],
                   "maxLength": 8,
-                  "description": "Tool kind; use \"function\" or omit it for an inline function tool."
+                  "description": "Inline function (default)."
                  },
                  "name": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 100,
-                  "description": "Stable function name exposed to the interviewer model."
+                  "maxLength": 100
                  },
                  "description": {
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 20000,
-                  "description": "When and why the interviewer should call this function."
+                  "description": "When to call this function."
                  },
                  "parameters": {
                   "type": "object",
                   "additionalProperties": false,
                   "maxProperties": 4,
-                  "description": "Object-shaped function parameters.",
                   "properties": {
                    "type": {
                     "type": "string",
@@ -439,7 +431,7 @@
                      "object"
                     ],
                     "maxLength": 6,
-                    "description": "Parameter container type; use \"object\"."
+                    "description": "Function arguments."
                    },
                    "properties": {
                     "type": "object",
@@ -458,12 +450,11 @@
                        "type": "string",
                        "minLength": 1,
                        "maxLength": 40,
-                       "description": "JSON value type expected by this function parameter, for example \"string\" or \"number\"."
+                       "description": "JSON type, e.g. string or number."
                       },
                       "description": {
                        "type": "string",
-                       "maxLength": 20000,
-                       "description": "Plain-language guidance for the model when supplying this parameter."
+                       "maxLength": 20000
                       },
                       "enum": {
                        "type": "array",
@@ -472,15 +463,13 @@
                        "items": {
                         "type": "string",
                         "maxLength": 300
-                       },
-                       "description": "Optional fixed string values accepted by this parameter."
+                       }
                       }
                      },
                      "required": [
                       "type"
                      ]
-                    },
-                    "description": "Map of parameter names to their schemas."
+                    }
                    },
                    "required": {
                     "type": "array",
@@ -490,8 +479,7 @@
                      "type": "string",
                      "minLength": 1,
                      "maxLength": 100
-                    },
-                    "description": "Names of parameters that must be supplied."
+                    }
                    }
                   },
                   "required": [
@@ -504,8 +492,7 @@
                  "name",
                  "description",
                  "parameters"
-                ],
-                "description": "Inline function available to the interviewer during this talk segment."
+                ]
                },
                {
                 "type": "object",
@@ -518,26 +505,25 @@
                    "mcp"
                   ],
                   "maxLength": 3,
-                  "description": "Tool kind; use \"mcp\" for a remote server or connected connector."
+                  "description": "Remote MCP connection."
                  },
                  "server_label": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 100,
-                  "description": "Stable label used to identify this MCP server in the interview."
+                  "maxLength": 100
                  },
                  "server_url": {
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 2048,
                   "pattern": "^https://",
-                  "description": "Remote MCP server HTTPS URL. Provide exactly one of server_url or connector_id."
+                  "description": "HTTPS endpoint. Supply this or connector_id, never both."
                  },
                  "connector_id": {
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 100,
-                  "description": "Connected MCP connector identifier. Provide exactly one of connector_id or server_url."
+                  "description": "Alternative to server_url."
                  },
                  "allowed_tools": {
                   "type": "array",
@@ -548,7 +534,7 @@
                    "minLength": 1,
                    "maxLength": 100
                   },
-                  "description": "Optional allowlist of tool names exposed from this MCP server."
+                  "description": "Tool allowlist."
                  },
                  "require_approval": {
                   "type": "string",
@@ -557,24 +543,21 @@
                    "always"
                   ],
                   "maxLength": 6,
-                  "description": "Whether every MCP call requires participant approval: never or always."
+                  "description": "Participant approval per call."
                  },
                  "server_description": {
                   "type": "string",
-                  "maxLength": 20000,
-                  "description": "Optional guidance explaining when the interviewer should use this MCP server."
+                  "maxLength": 20000
                  }
                 },
                 "required": [
                  "type",
                  "server_label"
-                ],
-                "description": "Remote MCP server or connected connector available during this talk segment."
+                ]
                }
-              ],
-              "description": "One interviewer tool: either an inline function or an MCP server connection."
+              ]
              },
-             "description": "Optional interviewer configuration for a future participant session. Saving the Study does not call these functions or connect to these servers."
+             "description": "For future interviews only. Saving does not invoke tools."
             },
             "goals": {
              "type": "array",
@@ -585,7 +568,7 @@
               "minLength": 1,
               "maxLength": 100
              },
-             "description": "Goal ids from the top-level goals array assigned to this talk segment."
+             "description": "IDs from script.goals."
             }
            }
           },
@@ -593,7 +576,7 @@
            "type": "object",
            "additionalProperties": false,
            "maxProperties": 1,
-           "description": "Same-origin navigation bounds for a talk segment with realtime_same_origin_navigation enabled.",
+           "description": "Requires realtime_same_origin_navigation.",
            "properties": {
             "allowed_paths": {
              "type": "array",
@@ -604,7 +587,7 @@
               "minLength": 1,
               "maxLength": 300
              },
-             "description": "Allowed same-origin pathname prefixes, each beginning with /. Example: [\"/docs\", \"/settings\"]."
+             "description": "Same-origin path prefixes starting with /."
             }
            }
           },
@@ -612,13 +595,12 @@
            "type": "string",
            "minLength": 1,
            "maxLength": 2000,
-           "description": "Plain-language condition that tells the conductor when this segment is complete."
+           "description": "Use url:<substring> or action:<selector-or-pattern>. Omit for manual completion."
           },
           "max_duration_s": {
            "type": "number",
            "minimum": 1,
-           "maximum": 86400,
-           "description": "Maximum segment duration in seconds."
+           "maximum": 86400
           },
           "host_actions_on_enter": {
            "type": "array",
@@ -636,38 +618,35 @@
                "scroll_to"
               ],
               "maxLength": 10,
-              "description": "Host action: highlight or scroll_to a selector, or navigate to a URL."
+              "description": "Highlight or scroll to a selector, or navigate to a URL."
              },
              "selector": {
               "type": "string",
               "minLength": 1,
               "maxLength": 300,
-              "description": "Required CSS selector for highlight and scroll_to."
+              "description": "CSS selector for highlight or scroll_to."
              },
              "url": {
               "type": "string",
               "minLength": 1,
               "maxLength": 2048,
-              "description": "Required destination URL for navigate."
+              "description": "Destination for navigate."
              },
              "label": {
               "type": "string",
-              "maxLength": 300,
-              "description": "Optional human-readable action label."
+              "maxLength": 300
              },
              "duration_ms": {
               "type": "integer",
               "minimum": 0,
               "maximum": 60000,
-              "description": "Optional highlight or scroll duration in milliseconds."
+              "description": "Highlight or scroll duration."
              }
             },
             "required": [
              "type"
-            ],
-            "description": "Action for the host product to perform when entering or leaving a segment."
-           },
-           "description": "Optional host-product actions performed when the segment begins."
+            ]
+           }
           },
           "host_actions_on_exit": {
            "type": "array",
@@ -685,48 +664,44 @@
                "scroll_to"
               ],
               "maxLength": 10,
-              "description": "Host action: highlight or scroll_to a selector, or navigate to a URL."
+              "description": "Highlight or scroll to a selector, or navigate to a URL."
              },
              "selector": {
               "type": "string",
               "minLength": 1,
               "maxLength": 300,
-              "description": "Required CSS selector for highlight and scroll_to."
+              "description": "CSS selector for highlight or scroll_to."
              },
              "url": {
               "type": "string",
               "minLength": 1,
               "maxLength": 2048,
-              "description": "Required destination URL for navigate."
+              "description": "Destination for navigate."
              },
              "label": {
               "type": "string",
-              "maxLength": 300,
-              "description": "Optional human-readable action label."
+              "maxLength": 300
              },
              "duration_ms": {
               "type": "integer",
               "minimum": 0,
               "maximum": 60000,
-              "description": "Optional highlight or scroll duration in milliseconds."
+              "description": "Highlight or scroll duration."
              }
             },
             "required": [
              "type"
-            ],
-            "description": "Action for the host product to perform when entering or leaving a segment."
-           },
-           "description": "Optional host-product actions performed when the segment ends."
+            ]
+           }
           }
          },
          "required": [
           "id",
           "title",
           "mode"
-         ],
-         "description": "One ordered interview segment. Minimal talk segment: {\"id\":\"opening\",\"title\":\"Understand the problem\",\"mode\":\"talk\",\"instruction\":\"Ask what the participant was trying to accomplish.\"}."
+         ]
         },
-        "description": "Ordered interview flow containing at least one talk, speak, or observe segment."
+        "description": "Ordered interview flow."
        },
        "goals": {
         "type": "array",
@@ -740,22 +715,21 @@
            "type": "string",
            "minLength": 1,
            "maxLength": 100,
-           "description": "Stable goal identifier referenced by talk.goals. Example: \"understand_blocker\"."
+           "description": "Referenced by talk.goals."
           },
           "description": {
            "type": "string",
            "minLength": 1,
            "maxLength": 2000,
-           "description": "What the interviewer should learn, written as a concrete research objective."
+           "description": "What to learn."
           }
          },
          "required": [
           "id",
           "description"
-         ],
-         "description": "One reusable research goal with a stable id and an interviewer-facing description."
+         ]
         },
-        "description": "Reusable research goals. Use [] when the minimal script has no separately tracked goals."
+        "description": "Use [] if no tracked goals."
        },
        "experimental_capabilities": {
         "type": "object",
@@ -763,52 +737,45 @@
         "maxProperties": 7,
         "properties": {
          "realtime_analysis": {
-          "type": "boolean",
-          "description": "Request the experimental realtime_analysis capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+          "type": "boolean"
          },
          "realtime_page_context": {
-          "type": "boolean",
-          "description": "Request the experimental realtime_page_context capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+          "type": "boolean"
          },
          "realtime_site_search": {
-          "type": "boolean",
-          "description": "Request the experimental realtime_site_search capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+          "type": "boolean"
          },
          "realtime_knowledge_query": {
-          "type": "boolean",
-          "description": "Request the experimental realtime_knowledge_query capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+          "type": "boolean"
          },
          "realtime_visual_snapshots": {
-          "type": "boolean",
-          "description": "Request the experimental realtime_visual_snapshots capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+          "type": "boolean"
          },
          "realtime_visual_guidance": {
-          "type": "boolean",
-          "description": "Request the experimental realtime_visual_guidance capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+          "type": "boolean"
          },
          "realtime_same_origin_navigation": {
-          "type": "boolean",
-          "description": "Request the experimental realtime_same_origin_navigation capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+          "type": "boolean"
          }
         },
-        "description": "Optional experimental runtime capability overrides. Omit for the stable default behavior."
+        "description": "Omit for stable defaults. True requests an experimental capability subject to availability."
        },
        "defaults": {
         "type": "object",
         "additionalProperties": false,
         "maxProperties": 4,
-        "description": "Optional defaults inherited by segments unless overridden.",
+        "description": "Inherited unless overridden.",
         "properties": {
          "voice": {
           "type": "string",
           "minLength": 1,
           "maxLength": 300,
-          "description": "Default GPT-Live-1 voice identifier for Talk segments."
+          "description": "GPT-Live voice for talk."
          },
          "system_prompt": {
           "type": "string",
           "maxLength": 20000,
-          "description": "Default interviewer instructions shared by talk segments."
+          "description": "Shared talk instructions."
          },
          "speak_submode": {
           "type": "string",
@@ -818,13 +785,13 @@
            "speak_rich"
           ],
           "maxLength": 14,
-          "description": "Default speech delivery profile for speak segments."
+          "description": "Default speech delivery profile."
          },
          "language": {
           "type": "string",
           "minLength": 1,
           "maxLength": 35,
-          "description": "Default BCP 47 interview language, for example \"en\" or \"de\"."
+          "description": "BCP 47 language tag."
          }
         }
        }
@@ -834,7 +801,7 @@
        "segments",
        "goals"
       ],
-      "description": "Complete StudyScriptV2 interview flow. Serialized JSON must be 250000 characters or fewer. Minimal example: {\"version\":2,\"segments\":[{\"id\":\"opening\",\"title\":\"Understand the problem\",\"mode\":\"talk\",\"instruction\":\"Ask what the participant was trying to accomplish.\"}],\"goals\":[]}.",
+      "description": "Advanced StudyScriptV2 flow, up to 250000 JSON characters. Minimal example: {\"version\":2,\"segments\":[{\"id\":\"opening\",\"title\":\"Understand the problem\",\"mode\":\"talk\",\"instruction\":\"Ask what the participant was trying to accomplish.\"}],\"goals\":[]}.",
       "examples": [
        {
         "version": 2,
@@ -867,7 +834,7 @@
   {
    "name": "studies_list",
    "title": "Find user tests",
-   "description": "Lists the project's user tests (Studies) by title, topic, or status. Returns newest-first summaries and studyRef values for studies.get or studies.get_results. Recorded sessions are listed by interviews.list; full scripts and page placement are in studies.get.",
+   "description": "Finds interview studies in a project by title, description, handle or status. Returns study references and setup summaries, newest first.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -922,8 +889,8 @@
   },
   {
    "name": "studies_get_results",
-   "title": "Review user test results",
-   "description": "Returns existing Study results with interview counts, supporting quotes, source references, related findings, and uncertainty. Follow continuation offsets for omitted records; use evidence.get or interviews.get_context for individual moments. Does not generate a new synthesis.",
+   "title": "Compare interviews in one study",
+   "description": "Returns interview counts and evidence of where visitors got stuck or completed a task in one study. Includes quotes, timestamps, findings, processing gaps and continuation offsets. Counts measure interviews, not unique visitors.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -982,7 +949,7 @@
     "additionalProperties": false
    },
    "annotations": {
-    "title": "Review user test results",
+    "title": "Compare interviews in one study",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
@@ -991,8 +958,8 @@
   },
   {
    "name": "studies_get",
-   "title": "Read a user test: tasks, questions, pages, and link",
-   "description": "Returns a Study's script, goals, invitation, page and language placement, websites, and existing recruitment link. If scriptOmitted=true, retrieve the full script through the dashboard or CLI.",
+   "title": "View tasks, questions and pages for one study",
+   "description": "Shows one study’s tasks, interview questions, invitation, page rules and existing participation link. Omitted scripts and shortened lists are flagged.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -1014,7 +981,7 @@
     "additionalProperties": false
    },
    "annotations": {
-    "title": "Read a user test: tasks, questions, pages, and link",
+    "title": "View tasks, questions and pages for one study",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
@@ -1023,8 +990,8 @@
   },
   {
    "name": "studies_create",
-   "title": "Create a draft user test",
-   "description": "Creates one draft Study in a project. The script describes tasks and interview questions for a future participant session. Saving the draft validates and stores this configuration without executing the interview or invoking its tools. A direct-link invitation creates a revocable recruitment link. Does not activate collection.",
+   "title": "Draft a website interview",
+   "description": "Saves a draft website interview from a task and goal, or a title and full script. Validates the script without running it. A direct-link invitation creates a revocable link. Collection stays off.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -1034,11 +1001,44 @@
       "maxLength": 500,
       "description": "Canonical project reference in org/project format, as returned by projects.list."
      },
+     "task": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "Visitor task, e.g. \"Choose a plan for a team of five.\" Pair with goal. Omit script and goals."
+     },
+     "goal": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "What to learn, e.g. \"Can visitors tell which plan covers five seats?\""
+     },
+     "followUpQuestions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 500
+      },
+      "description": "Questions after the task. Defaults to asking what the visitor would change."
+     },
+     "website": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 2000,
+      "pattern": "^https://",
+      "description": "One exact HTTPS page without credentials, query or fragment. Replaces the need for allowedOrigins and visibility. Without page rules placement defaults to all pages.",
+      "examples": [
+       "https://example.com/pricing"
+      ]
+     },
      "title": {
       "type": "string",
       "minLength": 1,
       "maxLength": 300,
-      "description": "Participant- and reviewer-facing study title"
+      "description": "Study title. Defaults to task. Required with a full script."
      },
      "handle": {
       "type": "string",
@@ -1057,7 +1057,7 @@
         "enum": [
          2
         ],
-        "description": "Study script contract version; use 2."
+        "description": "Script format version."
        },
        "segments": {
         "type": "array",
@@ -1071,14 +1071,12 @@
           "id": {
            "type": "string",
            "minLength": 1,
-           "maxLength": 100,
-           "description": "Stable segment identifier. Example: \"opening\"."
+           "maxLength": 100
           },
           "title": {
            "type": "string",
            "minLength": 1,
-           "maxLength": 300,
-           "description": "Short reviewer-facing segment title."
+           "maxLength": 300
           },
           "mode": {
            "type": "string",
@@ -1088,7 +1086,7 @@
             "observe"
            ],
            "maxLength": 7,
-           "description": "Segment behavior: talk conducts an interview, speak delivers fixed copy, and observe watches a participant task."
+           "description": "Talk asks questions, speak reads fixed text, observe watches a task."
           },
           "experimental_capabilities": {
            "type": "object",
@@ -1096,50 +1094,43 @@
            "maxProperties": 7,
            "properties": {
             "realtime_analysis": {
-             "type": "boolean",
-             "description": "Request the experimental realtime_analysis capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+             "type": "boolean"
             },
             "realtime_page_context": {
-             "type": "boolean",
-             "description": "Request the experimental realtime_page_context capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+             "type": "boolean"
             },
             "realtime_site_search": {
-             "type": "boolean",
-             "description": "Request the experimental realtime_site_search capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+             "type": "boolean"
             },
             "realtime_knowledge_query": {
-             "type": "boolean",
-             "description": "Request the experimental realtime_knowledge_query capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+             "type": "boolean"
             },
             "realtime_visual_snapshots": {
-             "type": "boolean",
-             "description": "Request the experimental realtime_visual_snapshots capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+             "type": "boolean"
             },
             "realtime_visual_guidance": {
-             "type": "boolean",
-             "description": "Request the experimental realtime_visual_guidance capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+             "type": "boolean"
             },
             "realtime_same_origin_navigation": {
-             "type": "boolean",
-             "description": "Request the experimental realtime_same_origin_navigation capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+             "type": "boolean"
             }
            },
-           "description": "Optional experimental runtime capability overrides. Omit for the stable default behavior."
+           "description": "Omit for stable defaults. True requests an experimental capability subject to availability."
           },
           "instruction": {
            "type": "string",
            "maxLength": 20000,
-           "description": "Instruction for talk or observe behavior. An observe segment requires instruction or conductor_context."
+           "description": "Task or interview instruction. Observe requires this or conductor_context."
           },
           "conductor_context": {
            "type": "string",
            "maxLength": 20000,
-           "description": "Additional private context for the interviewer or observer. An observe segment requires this or instruction."
+           "description": "Private context for the interviewer or observer."
           },
           "speak_text": {
            "type": "string",
            "maxLength": 20000,
-           "description": "Exact text delivered by a speak segment; required when mode is speak."
+           "description": "Required verbatim text for speak."
           },
           "speak_submode": {
            "type": "string",
@@ -1149,17 +1140,16 @@
             "speak_rich"
            ],
            "maxLength": 14,
-           "description": "Speech delivery profile: fast, balanced, or rich. Applies to speak segments."
+           "description": "Speech delivery profile."
           },
           "speak_interruptible": {
            "type": "boolean",
-           "description": "Whether the participant may interrupt a speak segment."
+           "description": "Allow interruption during speak."
           },
           "talk": {
            "type": "object",
            "additionalProperties": false,
            "maxProperties": 5,
-           "description": "Optional configuration for a talk segment.",
            "properties": {
             "research_mode": {
              "type": "string",
@@ -1170,7 +1160,7 @@
               "concept_reaction"
              ],
              "maxLength": 20,
-             "description": "Interview strategy: discovery, jtbd_switch, usability_debrief, or concept_reaction."
+             "description": "Interview strategy."
             },
             "on_silence": {
              "type": "string",
@@ -1179,12 +1169,12 @@
               "wait"
              ],
              "maxLength": 5,
-             "description": "What happens when the participant does not answer aloud. watch (default): one spoken check-in, then the interviewer stops asking and watches quietly. wait: keep waiting for a spoken answer until the segment completes or reaches max_duration_s."
+             "description": "watch (default) checks once then observes quietly. wait keeps listening until completion or timeout."
             },
             "system_prompt": {
              "type": "string",
              "maxLength": 20000,
-             "description": "Optional segment-specific interviewer instructions appended to the Study defaults."
+             "description": "Appended to default interviewer instructions."
             },
             "tools": {
              "type": "array",
@@ -1202,25 +1192,23 @@
                    "function"
                   ],
                   "maxLength": 8,
-                  "description": "Tool kind; use \"function\" or omit it for an inline function tool."
+                  "description": "Inline function (default)."
                  },
                  "name": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 100,
-                  "description": "Stable function name exposed to the interviewer model."
+                  "maxLength": 100
                  },
                  "description": {
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 20000,
-                  "description": "When and why the interviewer should call this function."
+                  "description": "When to call this function."
                  },
                  "parameters": {
                   "type": "object",
                   "additionalProperties": false,
                   "maxProperties": 4,
-                  "description": "Object-shaped function parameters.",
                   "properties": {
                    "type": {
                     "type": "string",
@@ -1228,7 +1216,7 @@
                      "object"
                     ],
                     "maxLength": 6,
-                    "description": "Parameter container type; use \"object\"."
+                    "description": "Function arguments."
                    },
                    "properties": {
                     "type": "object",
@@ -1247,12 +1235,11 @@
                        "type": "string",
                        "minLength": 1,
                        "maxLength": 40,
-                       "description": "JSON value type expected by this function parameter, for example \"string\" or \"number\"."
+                       "description": "JSON type, e.g. string or number."
                       },
                       "description": {
                        "type": "string",
-                       "maxLength": 20000,
-                       "description": "Plain-language guidance for the model when supplying this parameter."
+                       "maxLength": 20000
                       },
                       "enum": {
                        "type": "array",
@@ -1261,15 +1248,13 @@
                        "items": {
                         "type": "string",
                         "maxLength": 300
-                       },
-                       "description": "Optional fixed string values accepted by this parameter."
+                       }
                       }
                      },
                      "required": [
                       "type"
                      ]
-                    },
-                    "description": "Map of parameter names to their schemas."
+                    }
                    },
                    "required": {
                     "type": "array",
@@ -1279,8 +1264,7 @@
                      "type": "string",
                      "minLength": 1,
                      "maxLength": 100
-                    },
-                    "description": "Names of parameters that must be supplied."
+                    }
                    }
                   },
                   "required": [
@@ -1293,8 +1277,7 @@
                  "name",
                  "description",
                  "parameters"
-                ],
-                "description": "Inline function available to the interviewer during this talk segment."
+                ]
                },
                {
                 "type": "object",
@@ -1307,26 +1290,25 @@
                    "mcp"
                   ],
                   "maxLength": 3,
-                  "description": "Tool kind; use \"mcp\" for a remote server or connected connector."
+                  "description": "Remote MCP connection."
                  },
                  "server_label": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 100,
-                  "description": "Stable label used to identify this MCP server in the interview."
+                  "maxLength": 100
                  },
                  "server_url": {
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 2048,
                   "pattern": "^https://",
-                  "description": "Remote MCP server HTTPS URL. Provide exactly one of server_url or connector_id."
+                  "description": "HTTPS endpoint. Supply this or connector_id, never both."
                  },
                  "connector_id": {
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 100,
-                  "description": "Connected MCP connector identifier. Provide exactly one of connector_id or server_url."
+                  "description": "Alternative to server_url."
                  },
                  "allowed_tools": {
                   "type": "array",
@@ -1337,7 +1319,7 @@
                    "minLength": 1,
                    "maxLength": 100
                   },
-                  "description": "Optional allowlist of tool names exposed from this MCP server."
+                  "description": "Tool allowlist."
                  },
                  "require_approval": {
                   "type": "string",
@@ -1346,24 +1328,21 @@
                    "always"
                   ],
                   "maxLength": 6,
-                  "description": "Whether every MCP call requires participant approval: never or always."
+                  "description": "Participant approval per call."
                  },
                  "server_description": {
                   "type": "string",
-                  "maxLength": 20000,
-                  "description": "Optional guidance explaining when the interviewer should use this MCP server."
+                  "maxLength": 20000
                  }
                 },
                 "required": [
                  "type",
                  "server_label"
-                ],
-                "description": "Remote MCP server or connected connector available during this talk segment."
+                ]
                }
-              ],
-              "description": "One interviewer tool: either an inline function or an MCP server connection."
+              ]
              },
-             "description": "Optional interviewer configuration for a future participant session. Saving the Study does not call these functions or connect to these servers."
+             "description": "For future interviews only. Saving does not invoke tools."
             },
             "goals": {
              "type": "array",
@@ -1374,7 +1353,7 @@
               "minLength": 1,
               "maxLength": 100
              },
-             "description": "Goal ids from the top-level goals array assigned to this talk segment."
+             "description": "IDs from script.goals."
             }
            }
           },
@@ -1382,7 +1361,7 @@
            "type": "object",
            "additionalProperties": false,
            "maxProperties": 1,
-           "description": "Same-origin navigation bounds for a talk segment with realtime_same_origin_navigation enabled.",
+           "description": "Requires realtime_same_origin_navigation.",
            "properties": {
             "allowed_paths": {
              "type": "array",
@@ -1393,7 +1372,7 @@
               "minLength": 1,
               "maxLength": 300
              },
-             "description": "Allowed same-origin pathname prefixes, each beginning with /. Example: [\"/docs\", \"/settings\"]."
+             "description": "Same-origin path prefixes starting with /."
             }
            }
           },
@@ -1401,13 +1380,12 @@
            "type": "string",
            "minLength": 1,
            "maxLength": 2000,
-           "description": "Plain-language condition that tells the conductor when this segment is complete."
+           "description": "Use url:<substring> or action:<selector-or-pattern>. Omit for manual completion."
           },
           "max_duration_s": {
            "type": "number",
            "minimum": 1,
-           "maximum": 86400,
-           "description": "Maximum segment duration in seconds."
+           "maximum": 86400
           },
           "host_actions_on_enter": {
            "type": "array",
@@ -1425,38 +1403,35 @@
                "scroll_to"
               ],
               "maxLength": 10,
-              "description": "Host action: highlight or scroll_to a selector, or navigate to a URL."
+              "description": "Highlight or scroll to a selector, or navigate to a URL."
              },
              "selector": {
               "type": "string",
               "minLength": 1,
               "maxLength": 300,
-              "description": "Required CSS selector for highlight and scroll_to."
+              "description": "CSS selector for highlight or scroll_to."
              },
              "url": {
               "type": "string",
               "minLength": 1,
               "maxLength": 2048,
-              "description": "Required destination URL for navigate."
+              "description": "Destination for navigate."
              },
              "label": {
               "type": "string",
-              "maxLength": 300,
-              "description": "Optional human-readable action label."
+              "maxLength": 300
              },
              "duration_ms": {
               "type": "integer",
               "minimum": 0,
               "maximum": 60000,
-              "description": "Optional highlight or scroll duration in milliseconds."
+              "description": "Highlight or scroll duration."
              }
             },
             "required": [
              "type"
-            ],
-            "description": "Action for the host product to perform when entering or leaving a segment."
-           },
-           "description": "Optional host-product actions performed when the segment begins."
+            ]
+           }
           },
           "host_actions_on_exit": {
            "type": "array",
@@ -1474,48 +1449,44 @@
                "scroll_to"
               ],
               "maxLength": 10,
-              "description": "Host action: highlight or scroll_to a selector, or navigate to a URL."
+              "description": "Highlight or scroll to a selector, or navigate to a URL."
              },
              "selector": {
               "type": "string",
               "minLength": 1,
               "maxLength": 300,
-              "description": "Required CSS selector for highlight and scroll_to."
+              "description": "CSS selector for highlight or scroll_to."
              },
              "url": {
               "type": "string",
               "minLength": 1,
               "maxLength": 2048,
-              "description": "Required destination URL for navigate."
+              "description": "Destination for navigate."
              },
              "label": {
               "type": "string",
-              "maxLength": 300,
-              "description": "Optional human-readable action label."
+              "maxLength": 300
              },
              "duration_ms": {
               "type": "integer",
               "minimum": 0,
               "maximum": 60000,
-              "description": "Optional highlight or scroll duration in milliseconds."
+              "description": "Highlight or scroll duration."
              }
             },
             "required": [
              "type"
-            ],
-            "description": "Action for the host product to perform when entering or leaving a segment."
-           },
-           "description": "Optional host-product actions performed when the segment ends."
+            ]
+           }
           }
          },
          "required": [
           "id",
           "title",
           "mode"
-         ],
-         "description": "One ordered interview segment. Minimal talk segment: {\"id\":\"opening\",\"title\":\"Understand the problem\",\"mode\":\"talk\",\"instruction\":\"Ask what the participant was trying to accomplish.\"}."
+         ]
         },
-        "description": "Ordered interview flow containing at least one talk, speak, or observe segment."
+        "description": "Ordered interview flow."
        },
        "goals": {
         "type": "array",
@@ -1529,22 +1500,21 @@
            "type": "string",
            "minLength": 1,
            "maxLength": 100,
-           "description": "Stable goal identifier referenced by talk.goals. Example: \"understand_blocker\"."
+           "description": "Referenced by talk.goals."
           },
           "description": {
            "type": "string",
            "minLength": 1,
            "maxLength": 2000,
-           "description": "What the interviewer should learn, written as a concrete research objective."
+           "description": "What to learn."
           }
          },
          "required": [
           "id",
           "description"
-         ],
-         "description": "One reusable research goal with a stable id and an interviewer-facing description."
+         ]
         },
-        "description": "Reusable research goals. Use [] when the minimal script has no separately tracked goals."
+        "description": "Use [] if no tracked goals."
        },
        "experimental_capabilities": {
         "type": "object",
@@ -1552,52 +1522,45 @@
         "maxProperties": 7,
         "properties": {
          "realtime_analysis": {
-          "type": "boolean",
-          "description": "Request the experimental realtime_analysis capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+          "type": "boolean"
          },
          "realtime_page_context": {
-          "type": "boolean",
-          "description": "Request the experimental realtime_page_context capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+          "type": "boolean"
          },
          "realtime_site_search": {
-          "type": "boolean",
-          "description": "Request the experimental realtime_site_search capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+          "type": "boolean"
          },
          "realtime_knowledge_query": {
-          "type": "boolean",
-          "description": "Request the experimental realtime_knowledge_query capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+          "type": "boolean"
          },
          "realtime_visual_snapshots": {
-          "type": "boolean",
-          "description": "Request the experimental realtime_visual_snapshots capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+          "type": "boolean"
          },
          "realtime_visual_guidance": {
-          "type": "boolean",
-          "description": "Request the experimental realtime_visual_guidance capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+          "type": "boolean"
          },
          "realtime_same_origin_navigation": {
-          "type": "boolean",
-          "description": "Request the experimental realtime_same_origin_navigation capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+          "type": "boolean"
          }
         },
-        "description": "Optional experimental runtime capability overrides. Omit for the stable default behavior."
+        "description": "Omit for stable defaults. True requests an experimental capability subject to availability."
        },
        "defaults": {
         "type": "object",
         "additionalProperties": false,
         "maxProperties": 4,
-        "description": "Optional defaults inherited by segments unless overridden.",
+        "description": "Inherited unless overridden.",
         "properties": {
          "voice": {
           "type": "string",
           "minLength": 1,
           "maxLength": 300,
-          "description": "Default GPT-Live-1 voice identifier for Talk segments."
+          "description": "GPT-Live voice for talk."
          },
          "system_prompt": {
           "type": "string",
           "maxLength": 20000,
-          "description": "Default interviewer instructions shared by talk segments."
+          "description": "Shared talk instructions."
          },
          "speak_submode": {
           "type": "string",
@@ -1607,13 +1570,13 @@
            "speak_rich"
           ],
           "maxLength": 14,
-          "description": "Default speech delivery profile for speak segments."
+          "description": "Default speech delivery profile."
          },
          "language": {
           "type": "string",
           "minLength": 1,
           "maxLength": 35,
-          "description": "Default BCP 47 interview language, for example \"en\" or \"de\"."
+          "description": "BCP 47 language tag."
          }
         }
        }
@@ -1623,7 +1586,7 @@
        "segments",
        "goals"
       ],
-      "description": "Complete StudyScriptV2 interview flow. Serialized JSON must be 250000 characters or fewer. Minimal example: {\"version\":2,\"segments\":[{\"id\":\"opening\",\"title\":\"Understand the problem\",\"mode\":\"talk\",\"instruction\":\"Ask what the participant was trying to accomplish.\"}],\"goals\":[]}.",
+      "description": "Advanced StudyScriptV2 flow, up to 250000 JSON characters. Minimal example: {\"version\":2,\"segments\":[{\"id\":\"opening\",\"title\":\"Understand the problem\",\"mode\":\"talk\",\"instruction\":\"Ask what the participant was trying to accomplish.\"}],\"goals\":[]}.",
       "examples": [
        {
         "version": 2,
@@ -1650,20 +1613,19 @@
          "type": "string",
          "minLength": 1,
          "maxLength": 100,
-         "description": "Stable goal identifier referenced by talk.goals. Example: \"understand_blocker\"."
+         "description": "Referenced by talk.goals."
         },
         "description": {
          "type": "string",
          "minLength": 1,
          "maxLength": 2000,
-         "description": "What the interviewer should learn, written as a concrete research objective."
+         "description": "What to learn."
         }
        },
        "required": [
         "id",
         "description"
-       ],
-       "description": "One reusable research goal with a stable id and an interviewer-facing description."
+       ]
       },
       "maxItems": 50,
       "description": "Optional study-level goal metadata; use the same goal shape as script.goals."
@@ -1700,13 +1662,12 @@
        "launcher": {
         "type": "object",
         "additionalProperties": false,
-        "description": "Compact button that opens the Study Invitation.",
+        "description": "Compact invitation button.",
         "properties": {
          "label": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 80,
-          "description": "Short participant-facing button label. Example: \"Share feedback\"."
+          "maxLength": 80
          },
          "icon": {
           "type": "string",
@@ -1717,7 +1678,7 @@
            "bug",
            "research"
           ],
-          "description": "Launcher glyph: mic for a voice interview, feedback for general feedback, diagram for evidence, bug for defect reporting. research is a magnifying glass and reads as a search box next to a label.",
+          "description": "Launcher glyph. Use mic for voice or feedback for general feedback.",
           "maxLength": 2000
          },
          "style": {
@@ -1728,7 +1689,7 @@
            "beam",
            "ticket"
           ],
-          "description": "Launcher treatment. calm is flat with nothing in motion; lattice carries a field of nodes with one travelling signal; beam runs a hairline around the edge; ticket adds a perforated stub printing panel.duration_minutes. Defaults to lattice.",
+          "description": "calm is static, lattice (default) and beam animate, ticket shows duration.",
           "maxLength": 2000
          },
          "shape": {
@@ -1738,7 +1699,7 @@
            "rounded",
            "square"
           ],
-          "description": "Launcher corner radius: capsule, rounded, or square. Defaults to capsule.",
+          "description": "Corner shape (default capsule).",
           "maxLength": 2000
          }
         },
@@ -1750,42 +1711,38 @@
        "panel": {
         "type": "object",
         "additionalProperties": false,
-        "description": "Expanded invitation panel. Required when presentation_mode is contextual or direct_link; optional for passive.",
+        "description": "Required for contextual and direct_link.",
         "properties": {
          "eyebrow": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 80,
-          "description": "Optional short label above the headline."
+          "maxLength": 80
          },
          "headline": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 120,
-          "description": "Primary participant-facing invitation headline."
+          "maxLength": 120
          },
          "body": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 600,
-          "description": "Optional supporting invitation copy."
+          "maxLength": 600
          },
          "duration_minutes": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 240,
-          "description": "Expected interview duration in minutes."
+          "maximum": 240
          },
          "cta": {
           "type": "string",
           "minLength": 1,
           "maxLength": 80,
-          "description": "Call-to-action label that starts the interview. Example: \"Start interview\"."
+          "description": "Button that starts the interview."
          },
          "reward": {
           "type": "object",
           "additionalProperties": false,
-          "description": "Optional single reward promise shown to participants.",
+          "description": "Offer only an approved reward.",
           "properties": {
            "kind": {
             "type": "string",
@@ -1795,26 +1752,23 @@
              "community",
              "access"
             ],
-            "description": "Reward kind: gift, product, community benefit, or access.",
+            "description": "Reward category.",
             "maxLength": 2000
            },
            "label": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 160,
-            "description": "Participant-facing reward label."
+            "maxLength": 160
            },
            "eligibility": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 240,
-            "description": "Optional eligibility condition for receiving the reward."
+            "maxLength": 240
            },
            "delivery": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 240,
-            "description": "Optional explanation of how or when the reward is delivered."
+            "maxLength": 240
            }
           },
           "required": [
@@ -1825,25 +1779,22 @@
          "image": {
           "type": "object",
           "additionalProperties": false,
-          "description": "Optional HTTPS image shown in the expanded panel.",
           "properties": {
            "asset_id": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 160,
-            "description": "Stable identifier for the referenced image asset."
+            "maxLength": 160
            },
            "url": {
             "type": "string",
             "format": "uri",
             "maxLength": 2000,
-            "pattern": "^https://",
-            "description": "Absolute HTTPS URL for the image."
+            "pattern": "^https://"
            },
            "alt": {
             "type": "string",
             "maxLength": 160,
-            "description": "Accessible alternative text; use an empty string only for a decorative image."
+            "description": "Use empty text only for decorative images."
            }
           },
           "required": [
@@ -1865,25 +1816,23 @@
          "contextual",
          "direct_link"
         ],
-        "description": "How participants encounter the Invitation: passive launcher, contextual panel, or shareable direct link. contextual and direct_link require panel.",
+        "description": "Passive button, contextual panel or shareable direct link.",
         "maxLength": 2000
        },
        "brand_color": {
         "type": "object",
         "additionalProperties": false,
-        "description": "Six-digit hexadecimal brand colors used by the Invitation.",
+        "description": "Six-digit hex colors.",
         "properties": {
          "light": {
           "type": "string",
           "maxLength": 7,
-          "pattern": "^#[0-9a-fA-F]{6}$",
-          "description": "Required light-theme color, for example \"#2563eb\"."
+          "pattern": "^#[0-9a-fA-F]{6}$"
          },
          "dark": {
           "type": "string",
           "maxLength": 7,
-          "pattern": "^#[0-9a-fA-F]{6}$",
-          "description": "Optional dark-theme color, for example \"#60a5fa\"."
+          "pattern": "^#[0-9a-fA-F]{6}$"
          }
         },
         "required": [
@@ -1892,18 +1841,17 @@
        },
        "participant_interview_link": {
         "type": "boolean",
-        "description": "Give each participant a private, read-only link to their own Interview after they finish. Omit or false for no link."
+        "description": "True gives each participant a private read-only link to their finished interview. Default false."
        },
        "foreground_color": {
         "type": "string",
         "maxLength": 7,
         "pattern": "^#[0-9a-fA-F]{6}$",
-        "description": "Optional launcher and Invitation foreground color, for example \"#ffffff\". Omit it to choose black or white automatically for each brand color."
+        "description": "Omit for automatic black or white text."
        },
        "placement": {
         "type": "object",
         "additionalProperties": false,
-        "description": "Screen corner used for the launcher on desktop and mobile.",
         "properties": {
          "desktop": {
           "type": "string",
@@ -1936,7 +1884,7 @@
        "brand_color",
        "placement"
       ],
-      "description": "Participant-facing launcher configuration, or null to inherit the built-in compact launcher. Minimal passive example: {\"launcher\":{\"label\":\"Share feedback\",\"icon\":\"research\"},\"presentation_mode\":\"passive\",\"brand_color\":{\"light\":\"#2563eb\"},\"placement\":{\"desktop\":\"bottom-right\",\"mobile\":\"bottom-right\"}}.",
+      "description": "Invitation or null for the built-in compact launcher.",
       "examples": [
        {
         "launcher": {
@@ -1967,16 +1915,16 @@
         "enum": [
          1
         ],
-        "description": "Visibility contract version; use 1."
+        "description": "Placement format version."
        },
        "enabled": {
         "type": "boolean",
-        "description": "Whether this Study participates in automatic placement. false disables it without changing lifecycle status."
+        "description": "False disables automatic placement without changing status."
        },
        "rules": {
         "type": "array",
         "maxItems": 100,
-        "description": "Optional ordered page rules. Exclusions win before the most specific matching inclusion.",
+        "description": "Exclusions win, then the most specific inclusion.",
         "items": {
          "type": "object",
          "additionalProperties": false,
@@ -1987,7 +1935,7 @@
             "include",
             "exclude"
            ],
-           "description": "Whether a matching pathname is eligible or blocked.",
+           "description": "Allow or block matching pages.",
            "maxLength": 2000
           },
           "match": {
@@ -1996,7 +1944,7 @@
             "exact",
             "subtree"
            ],
-           "description": "exact matches one pathname; subtree also matches descendants.",
+           "description": "One path or its entire subtree.",
            "maxLength": 2000
           },
           "pathname": {
@@ -2004,7 +1952,7 @@
            "minLength": 1,
            "maxLength": 2000,
            "pattern": "^/(?!/)(?!.*//)(?!.*[?#\\\\])(?=[!-~]*$)(?!.*[\"<>^`{}])(?!(?:.*\\/)?(?:\\.|%2[eE]){1,2}(?:\\/|$))(?:$|.*[^/])$",
-           "description": "Absolute pathname beginning with /. Do not include origin, query, or fragment. Example: \"/docs\"."
+           "description": "Path starting with / without origin, query or fragment."
           }
          },
          "required": [
@@ -2017,7 +1965,6 @@
        "languages": {
         "type": "array",
         "maxItems": 20,
-        "description": "Optional supported widget-language allowlist.",
         "items": {
          "type": "string",
          "enum": [
@@ -2029,7 +1976,7 @@
           "zh-Hans",
           "ja"
          ],
-         "description": "Supported widget language code.",
+         "description": "Allowed widget locale.",
          "maxLength": 2000
         }
        },
@@ -2037,20 +1984,20 @@
         "type": "integer",
         "minimum": -1000000,
         "maximum": 1000000,
-        "description": "Placement priority; higher values win after route and language specificity. Use 0 unless explicit ordering is needed."
+        "description": "Higher wins after path and language specificity."
        },
        "order": {
         "type": "integer",
         "minimum": 0,
         "maximum": 1000000,
-        "description": "Stable project order; lower values win final ties. Use 0 for a single Study."
+        "description": "Lower wins final ties."
        }
       },
       "required": [
        "version",
        "enabled"
       ],
-      "description": "Visibility v1 object, or null to inherit enabled placement on all pages and supported languages. enabled:false opts out. Ranking applies exclusions, route specificity, language specificity, higher priority, then lower project order. Example: {\"version\":1,\"enabled\":true,\"rules\":[{\"effect\":\"include\",\"match\":\"subtree\",\"pathname\":\"/docs\"}],\"languages\":[\"en\"],\"priority\":0,\"order\":0}.",
+      "description": "Null inherits automatic placement on all pages and supported languages.",
       "examples": [
        {
         "version": 1,
@@ -2082,7 +2029,7 @@
       },
       "maxItems": 20,
       "uniqueItems": true,
-      "description": "Customer origins where the install-once Project widget runs. Use origins only, without a path, query, or fragment. A direct-link Invitation uses the first origin to build its shareable campaign URL; [] clears the list and revokes URL publication. Example: [\"https://app.example.com\"].",
+      "description": "Widget origins without paths, queries or fragments. Direct links use the first origin. [] clears origins and revokes URL publication.",
       "examples": [
        [
         "https://app.example.com"
@@ -2092,14 +2039,12 @@
      }
     },
     "required": [
-     "projectRef",
-     "title",
-     "script"
+     "projectRef"
     ],
     "additionalProperties": false
    },
    "annotations": {
-    "title": "Create a draft user test",
+    "title": "Draft a website interview",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
@@ -2109,7 +2054,7 @@
   {
    "name": "studies_update",
    "title": "Edit, start, or pause a user test",
-   "description": "Changes an existing user test's script, invitation, page placement, or collection status. Overwrites supplied settings and can publish or revoke recruitment links. Status changes also update a linked Intake. status=\"active\" starts collection; \"paused\" or \"closed\" stops new interviews without interrupting one in progress. Uses the existing project widget, so no per-study install is needed. The script configures a future participant interview. This update does not execute the interview or invoke its tools.",
+   "description": "Replaces supplied settings on an existing study. Can publish or revoke links and change linked intake status. With the existing project widget, no per-study install is needed. status=\"active\" starts collection. \"paused\" or \"closed\" stops new interviews without interrupting one in progress. A replacement script applies to future interviews.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -2160,7 +2105,7 @@
         "enum": [
          2
         ],
-        "description": "Study script contract version; use 2."
+        "description": "Script format version."
        },
        "segments": {
         "type": "array",
@@ -2174,14 +2119,12 @@
           "id": {
            "type": "string",
            "minLength": 1,
-           "maxLength": 100,
-           "description": "Stable segment identifier. Example: \"opening\"."
+           "maxLength": 100
           },
           "title": {
            "type": "string",
            "minLength": 1,
-           "maxLength": 300,
-           "description": "Short reviewer-facing segment title."
+           "maxLength": 300
           },
           "mode": {
            "type": "string",
@@ -2191,7 +2134,7 @@
             "observe"
            ],
            "maxLength": 7,
-           "description": "Segment behavior: talk conducts an interview, speak delivers fixed copy, and observe watches a participant task."
+           "description": "Talk asks questions, speak reads fixed text, observe watches a task."
           },
           "experimental_capabilities": {
            "type": "object",
@@ -2199,50 +2142,43 @@
            "maxProperties": 7,
            "properties": {
             "realtime_analysis": {
-             "type": "boolean",
-             "description": "Request the experimental realtime_analysis capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+             "type": "boolean"
             },
             "realtime_page_context": {
-             "type": "boolean",
-             "description": "Request the experimental realtime_page_context capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+             "type": "boolean"
             },
             "realtime_site_search": {
-             "type": "boolean",
-             "description": "Request the experimental realtime_site_search capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+             "type": "boolean"
             },
             "realtime_knowledge_query": {
-             "type": "boolean",
-             "description": "Request the experimental realtime_knowledge_query capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+             "type": "boolean"
             },
             "realtime_visual_snapshots": {
-             "type": "boolean",
-             "description": "Request the experimental realtime_visual_snapshots capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+             "type": "boolean"
             },
             "realtime_visual_guidance": {
-             "type": "boolean",
-             "description": "Request the experimental realtime_visual_guidance capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+             "type": "boolean"
             },
             "realtime_same_origin_navigation": {
-             "type": "boolean",
-             "description": "Request the experimental realtime_same_origin_navigation capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+             "type": "boolean"
             }
            },
-           "description": "Optional experimental runtime capability overrides. Omit for the stable default behavior."
+           "description": "Omit for stable defaults. True requests an experimental capability subject to availability."
           },
           "instruction": {
            "type": "string",
            "maxLength": 20000,
-           "description": "Instruction for talk or observe behavior. An observe segment requires instruction or conductor_context."
+           "description": "Task or interview instruction. Observe requires this or conductor_context."
           },
           "conductor_context": {
            "type": "string",
            "maxLength": 20000,
-           "description": "Additional private context for the interviewer or observer. An observe segment requires this or instruction."
+           "description": "Private context for the interviewer or observer."
           },
           "speak_text": {
            "type": "string",
            "maxLength": 20000,
-           "description": "Exact text delivered by a speak segment; required when mode is speak."
+           "description": "Required verbatim text for speak."
           },
           "speak_submode": {
            "type": "string",
@@ -2252,17 +2188,16 @@
             "speak_rich"
            ],
            "maxLength": 14,
-           "description": "Speech delivery profile: fast, balanced, or rich. Applies to speak segments."
+           "description": "Speech delivery profile."
           },
           "speak_interruptible": {
            "type": "boolean",
-           "description": "Whether the participant may interrupt a speak segment."
+           "description": "Allow interruption during speak."
           },
           "talk": {
            "type": "object",
            "additionalProperties": false,
            "maxProperties": 5,
-           "description": "Optional configuration for a talk segment.",
            "properties": {
             "research_mode": {
              "type": "string",
@@ -2273,7 +2208,7 @@
               "concept_reaction"
              ],
              "maxLength": 20,
-             "description": "Interview strategy: discovery, jtbd_switch, usability_debrief, or concept_reaction."
+             "description": "Interview strategy."
             },
             "on_silence": {
              "type": "string",
@@ -2282,12 +2217,12 @@
               "wait"
              ],
              "maxLength": 5,
-             "description": "What happens when the participant does not answer aloud. watch (default): one spoken check-in, then the interviewer stops asking and watches quietly. wait: keep waiting for a spoken answer until the segment completes or reaches max_duration_s."
+             "description": "watch (default) checks once then observes quietly. wait keeps listening until completion or timeout."
             },
             "system_prompt": {
              "type": "string",
              "maxLength": 20000,
-             "description": "Optional segment-specific interviewer instructions appended to the Study defaults."
+             "description": "Appended to default interviewer instructions."
             },
             "tools": {
              "type": "array",
@@ -2305,25 +2240,23 @@
                    "function"
                   ],
                   "maxLength": 8,
-                  "description": "Tool kind; use \"function\" or omit it for an inline function tool."
+                  "description": "Inline function (default)."
                  },
                  "name": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 100,
-                  "description": "Stable function name exposed to the interviewer model."
+                  "maxLength": 100
                  },
                  "description": {
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 20000,
-                  "description": "When and why the interviewer should call this function."
+                  "description": "When to call this function."
                  },
                  "parameters": {
                   "type": "object",
                   "additionalProperties": false,
                   "maxProperties": 4,
-                  "description": "Object-shaped function parameters.",
                   "properties": {
                    "type": {
                     "type": "string",
@@ -2331,7 +2264,7 @@
                      "object"
                     ],
                     "maxLength": 6,
-                    "description": "Parameter container type; use \"object\"."
+                    "description": "Function arguments."
                    },
                    "properties": {
                     "type": "object",
@@ -2350,12 +2283,11 @@
                        "type": "string",
                        "minLength": 1,
                        "maxLength": 40,
-                       "description": "JSON value type expected by this function parameter, for example \"string\" or \"number\"."
+                       "description": "JSON type, e.g. string or number."
                       },
                       "description": {
                        "type": "string",
-                       "maxLength": 20000,
-                       "description": "Plain-language guidance for the model when supplying this parameter."
+                       "maxLength": 20000
                       },
                       "enum": {
                        "type": "array",
@@ -2364,15 +2296,13 @@
                        "items": {
                         "type": "string",
                         "maxLength": 300
-                       },
-                       "description": "Optional fixed string values accepted by this parameter."
+                       }
                       }
                      },
                      "required": [
                       "type"
                      ]
-                    },
-                    "description": "Map of parameter names to their schemas."
+                    }
                    },
                    "required": {
                     "type": "array",
@@ -2382,8 +2312,7 @@
                      "type": "string",
                      "minLength": 1,
                      "maxLength": 100
-                    },
-                    "description": "Names of parameters that must be supplied."
+                    }
                    }
                   },
                   "required": [
@@ -2396,8 +2325,7 @@
                  "name",
                  "description",
                  "parameters"
-                ],
-                "description": "Inline function available to the interviewer during this talk segment."
+                ]
                },
                {
                 "type": "object",
@@ -2410,26 +2338,25 @@
                    "mcp"
                   ],
                   "maxLength": 3,
-                  "description": "Tool kind; use \"mcp\" for a remote server or connected connector."
+                  "description": "Remote MCP connection."
                  },
                  "server_label": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 100,
-                  "description": "Stable label used to identify this MCP server in the interview."
+                  "maxLength": 100
                  },
                  "server_url": {
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 2048,
                   "pattern": "^https://",
-                  "description": "Remote MCP server HTTPS URL. Provide exactly one of server_url or connector_id."
+                  "description": "HTTPS endpoint. Supply this or connector_id, never both."
                  },
                  "connector_id": {
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 100,
-                  "description": "Connected MCP connector identifier. Provide exactly one of connector_id or server_url."
+                  "description": "Alternative to server_url."
                  },
                  "allowed_tools": {
                   "type": "array",
@@ -2440,7 +2367,7 @@
                    "minLength": 1,
                    "maxLength": 100
                   },
-                  "description": "Optional allowlist of tool names exposed from this MCP server."
+                  "description": "Tool allowlist."
                  },
                  "require_approval": {
                   "type": "string",
@@ -2449,24 +2376,21 @@
                    "always"
                   ],
                   "maxLength": 6,
-                  "description": "Whether every MCP call requires participant approval: never or always."
+                  "description": "Participant approval per call."
                  },
                  "server_description": {
                   "type": "string",
-                  "maxLength": 20000,
-                  "description": "Optional guidance explaining when the interviewer should use this MCP server."
+                  "maxLength": 20000
                  }
                 },
                 "required": [
                  "type",
                  "server_label"
-                ],
-                "description": "Remote MCP server or connected connector available during this talk segment."
+                ]
                }
-              ],
-              "description": "One interviewer tool: either an inline function or an MCP server connection."
+              ]
              },
-             "description": "Optional interviewer configuration for a future participant session. Saving the Study does not call these functions or connect to these servers."
+             "description": "For future interviews only. Saving does not invoke tools."
             },
             "goals": {
              "type": "array",
@@ -2477,7 +2401,7 @@
               "minLength": 1,
               "maxLength": 100
              },
-             "description": "Goal ids from the top-level goals array assigned to this talk segment."
+             "description": "IDs from script.goals."
             }
            }
           },
@@ -2485,7 +2409,7 @@
            "type": "object",
            "additionalProperties": false,
            "maxProperties": 1,
-           "description": "Same-origin navigation bounds for a talk segment with realtime_same_origin_navigation enabled.",
+           "description": "Requires realtime_same_origin_navigation.",
            "properties": {
             "allowed_paths": {
              "type": "array",
@@ -2496,7 +2420,7 @@
               "minLength": 1,
               "maxLength": 300
              },
-             "description": "Allowed same-origin pathname prefixes, each beginning with /. Example: [\"/docs\", \"/settings\"]."
+             "description": "Same-origin path prefixes starting with /."
             }
            }
           },
@@ -2504,13 +2428,12 @@
            "type": "string",
            "minLength": 1,
            "maxLength": 2000,
-           "description": "Plain-language condition that tells the conductor when this segment is complete."
+           "description": "Use url:<substring> or action:<selector-or-pattern>. Omit for manual completion."
           },
           "max_duration_s": {
            "type": "number",
            "minimum": 1,
-           "maximum": 86400,
-           "description": "Maximum segment duration in seconds."
+           "maximum": 86400
           },
           "host_actions_on_enter": {
            "type": "array",
@@ -2528,38 +2451,35 @@
                "scroll_to"
               ],
               "maxLength": 10,
-              "description": "Host action: highlight or scroll_to a selector, or navigate to a URL."
+              "description": "Highlight or scroll to a selector, or navigate to a URL."
              },
              "selector": {
               "type": "string",
               "minLength": 1,
               "maxLength": 300,
-              "description": "Required CSS selector for highlight and scroll_to."
+              "description": "CSS selector for highlight or scroll_to."
              },
              "url": {
               "type": "string",
               "minLength": 1,
               "maxLength": 2048,
-              "description": "Required destination URL for navigate."
+              "description": "Destination for navigate."
              },
              "label": {
               "type": "string",
-              "maxLength": 300,
-              "description": "Optional human-readable action label."
+              "maxLength": 300
              },
              "duration_ms": {
               "type": "integer",
               "minimum": 0,
               "maximum": 60000,
-              "description": "Optional highlight or scroll duration in milliseconds."
+              "description": "Highlight or scroll duration."
              }
             },
             "required": [
              "type"
-            ],
-            "description": "Action for the host product to perform when entering or leaving a segment."
-           },
-           "description": "Optional host-product actions performed when the segment begins."
+            ]
+           }
           },
           "host_actions_on_exit": {
            "type": "array",
@@ -2577,48 +2497,44 @@
                "scroll_to"
               ],
               "maxLength": 10,
-              "description": "Host action: highlight or scroll_to a selector, or navigate to a URL."
+              "description": "Highlight or scroll to a selector, or navigate to a URL."
              },
              "selector": {
               "type": "string",
               "minLength": 1,
               "maxLength": 300,
-              "description": "Required CSS selector for highlight and scroll_to."
+              "description": "CSS selector for highlight or scroll_to."
              },
              "url": {
               "type": "string",
               "minLength": 1,
               "maxLength": 2048,
-              "description": "Required destination URL for navigate."
+              "description": "Destination for navigate."
              },
              "label": {
               "type": "string",
-              "maxLength": 300,
-              "description": "Optional human-readable action label."
+              "maxLength": 300
              },
              "duration_ms": {
               "type": "integer",
               "minimum": 0,
               "maximum": 60000,
-              "description": "Optional highlight or scroll duration in milliseconds."
+              "description": "Highlight or scroll duration."
              }
             },
             "required": [
              "type"
-            ],
-            "description": "Action for the host product to perform when entering or leaving a segment."
-           },
-           "description": "Optional host-product actions performed when the segment ends."
+            ]
+           }
           }
          },
          "required": [
           "id",
           "title",
           "mode"
-         ],
-         "description": "One ordered interview segment. Minimal talk segment: {\"id\":\"opening\",\"title\":\"Understand the problem\",\"mode\":\"talk\",\"instruction\":\"Ask what the participant was trying to accomplish.\"}."
+         ]
         },
-        "description": "Ordered interview flow containing at least one talk, speak, or observe segment."
+        "description": "Ordered interview flow."
        },
        "goals": {
         "type": "array",
@@ -2632,22 +2548,21 @@
            "type": "string",
            "minLength": 1,
            "maxLength": 100,
-           "description": "Stable goal identifier referenced by talk.goals. Example: \"understand_blocker\"."
+           "description": "Referenced by talk.goals."
           },
           "description": {
            "type": "string",
            "minLength": 1,
            "maxLength": 2000,
-           "description": "What the interviewer should learn, written as a concrete research objective."
+           "description": "What to learn."
           }
          },
          "required": [
           "id",
           "description"
-         ],
-         "description": "One reusable research goal with a stable id and an interviewer-facing description."
+         ]
         },
-        "description": "Reusable research goals. Use [] when the minimal script has no separately tracked goals."
+        "description": "Use [] if no tracked goals."
        },
        "experimental_capabilities": {
         "type": "object",
@@ -2655,52 +2570,45 @@
         "maxProperties": 7,
         "properties": {
          "realtime_analysis": {
-          "type": "boolean",
-          "description": "Request the experimental realtime_analysis capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+          "type": "boolean"
          },
          "realtime_page_context": {
-          "type": "boolean",
-          "description": "Request the experimental realtime_page_context capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+          "type": "boolean"
          },
          "realtime_site_search": {
-          "type": "boolean",
-          "description": "Request the experimental realtime_site_search capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+          "type": "boolean"
          },
          "realtime_knowledge_query": {
-          "type": "boolean",
-          "description": "Request the experimental realtime_knowledge_query capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+          "type": "boolean"
          },
          "realtime_visual_snapshots": {
-          "type": "boolean",
-          "description": "Request the experimental realtime_visual_snapshots capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+          "type": "boolean"
          },
          "realtime_visual_guidance": {
-          "type": "boolean",
-          "description": "Request the experimental realtime_visual_guidance capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+          "type": "boolean"
          },
          "realtime_same_origin_navigation": {
-          "type": "boolean",
-          "description": "Request the experimental realtime_same_origin_navigation capability. true is an opt-in request, still subject to service availability; omit unless the Study explicitly needs it."
+          "type": "boolean"
          }
         },
-        "description": "Optional experimental runtime capability overrides. Omit for the stable default behavior."
+        "description": "Omit for stable defaults. True requests an experimental capability subject to availability."
        },
        "defaults": {
         "type": "object",
         "additionalProperties": false,
         "maxProperties": 4,
-        "description": "Optional defaults inherited by segments unless overridden.",
+        "description": "Inherited unless overridden.",
         "properties": {
          "voice": {
           "type": "string",
           "minLength": 1,
           "maxLength": 300,
-          "description": "Default GPT-Live-1 voice identifier for Talk segments."
+          "description": "GPT-Live voice for talk."
          },
          "system_prompt": {
           "type": "string",
           "maxLength": 20000,
-          "description": "Default interviewer instructions shared by talk segments."
+          "description": "Shared talk instructions."
          },
          "speak_submode": {
           "type": "string",
@@ -2710,13 +2618,13 @@
            "speak_rich"
           ],
           "maxLength": 14,
-          "description": "Default speech delivery profile for speak segments."
+          "description": "Default speech delivery profile."
          },
          "language": {
           "type": "string",
           "minLength": 1,
           "maxLength": 35,
-          "description": "Default BCP 47 interview language, for example \"en\" or \"de\"."
+          "description": "BCP 47 language tag."
          }
         }
        }
@@ -2726,7 +2634,7 @@
        "segments",
        "goals"
       ],
-      "description": "Complete StudyScriptV2 interview flow. Serialized JSON must be 250000 characters or fewer. Minimal example: {\"version\":2,\"segments\":[{\"id\":\"opening\",\"title\":\"Understand the problem\",\"mode\":\"talk\",\"instruction\":\"Ask what the participant was trying to accomplish.\"}],\"goals\":[]}.",
+      "description": "Advanced StudyScriptV2 flow, up to 250000 JSON characters. Minimal example: {\"version\":2,\"segments\":[{\"id\":\"opening\",\"title\":\"Understand the problem\",\"mode\":\"talk\",\"instruction\":\"Ask what the participant was trying to accomplish.\"}],\"goals\":[]}.",
       "examples": [
        {
         "version": 2,
@@ -2753,20 +2661,19 @@
          "type": "string",
          "minLength": 1,
          "maxLength": 100,
-         "description": "Stable goal identifier referenced by talk.goals. Example: \"understand_blocker\"."
+         "description": "Referenced by talk.goals."
         },
         "description": {
          "type": "string",
          "minLength": 1,
          "maxLength": 2000,
-         "description": "What the interviewer should learn, written as a concrete research objective."
+         "description": "What to learn."
         }
        },
        "required": [
         "id",
         "description"
-       ],
-       "description": "One reusable research goal with a stable id and an interviewer-facing description."
+       ]
       },
       "maxItems": 50,
       "description": "Replacement study-level goal metadata; use the same goal shape as script.goals."
@@ -2786,13 +2693,12 @@
        "launcher": {
         "type": "object",
         "additionalProperties": false,
-        "description": "Compact button that opens the Study Invitation.",
+        "description": "Compact invitation button.",
         "properties": {
          "label": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 80,
-          "description": "Short participant-facing button label. Example: \"Share feedback\"."
+          "maxLength": 80
          },
          "icon": {
           "type": "string",
@@ -2803,7 +2709,7 @@
            "bug",
            "research"
           ],
-          "description": "Launcher glyph: mic for a voice interview, feedback for general feedback, diagram for evidence, bug for defect reporting. research is a magnifying glass and reads as a search box next to a label.",
+          "description": "Launcher glyph. Use mic for voice or feedback for general feedback.",
           "maxLength": 2000
          },
          "style": {
@@ -2814,7 +2720,7 @@
            "beam",
            "ticket"
           ],
-          "description": "Launcher treatment. calm is flat with nothing in motion; lattice carries a field of nodes with one travelling signal; beam runs a hairline around the edge; ticket adds a perforated stub printing panel.duration_minutes. Defaults to lattice.",
+          "description": "calm is static, lattice (default) and beam animate, ticket shows duration.",
           "maxLength": 2000
          },
          "shape": {
@@ -2824,7 +2730,7 @@
            "rounded",
            "square"
           ],
-          "description": "Launcher corner radius: capsule, rounded, or square. Defaults to capsule.",
+          "description": "Corner shape (default capsule).",
           "maxLength": 2000
          }
         },
@@ -2836,42 +2742,38 @@
        "panel": {
         "type": "object",
         "additionalProperties": false,
-        "description": "Expanded invitation panel. Required when presentation_mode is contextual or direct_link; optional for passive.",
+        "description": "Required for contextual and direct_link.",
         "properties": {
          "eyebrow": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 80,
-          "description": "Optional short label above the headline."
+          "maxLength": 80
          },
          "headline": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 120,
-          "description": "Primary participant-facing invitation headline."
+          "maxLength": 120
          },
          "body": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 600,
-          "description": "Optional supporting invitation copy."
+          "maxLength": 600
          },
          "duration_minutes": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 240,
-          "description": "Expected interview duration in minutes."
+          "maximum": 240
          },
          "cta": {
           "type": "string",
           "minLength": 1,
           "maxLength": 80,
-          "description": "Call-to-action label that starts the interview. Example: \"Start interview\"."
+          "description": "Button that starts the interview."
          },
          "reward": {
           "type": "object",
           "additionalProperties": false,
-          "description": "Optional single reward promise shown to participants.",
+          "description": "Offer only an approved reward.",
           "properties": {
            "kind": {
             "type": "string",
@@ -2881,26 +2783,23 @@
              "community",
              "access"
             ],
-            "description": "Reward kind: gift, product, community benefit, or access.",
+            "description": "Reward category.",
             "maxLength": 2000
            },
            "label": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 160,
-            "description": "Participant-facing reward label."
+            "maxLength": 160
            },
            "eligibility": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 240,
-            "description": "Optional eligibility condition for receiving the reward."
+            "maxLength": 240
            },
            "delivery": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 240,
-            "description": "Optional explanation of how or when the reward is delivered."
+            "maxLength": 240
            }
           },
           "required": [
@@ -2911,25 +2810,22 @@
          "image": {
           "type": "object",
           "additionalProperties": false,
-          "description": "Optional HTTPS image shown in the expanded panel.",
           "properties": {
            "asset_id": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 160,
-            "description": "Stable identifier for the referenced image asset."
+            "maxLength": 160
            },
            "url": {
             "type": "string",
             "format": "uri",
             "maxLength": 2000,
-            "pattern": "^https://",
-            "description": "Absolute HTTPS URL for the image."
+            "pattern": "^https://"
            },
            "alt": {
             "type": "string",
             "maxLength": 160,
-            "description": "Accessible alternative text; use an empty string only for a decorative image."
+            "description": "Use empty text only for decorative images."
            }
           },
           "required": [
@@ -2951,25 +2847,23 @@
          "contextual",
          "direct_link"
         ],
-        "description": "How participants encounter the Invitation: passive launcher, contextual panel, or shareable direct link. contextual and direct_link require panel.",
+        "description": "Passive button, contextual panel or shareable direct link.",
         "maxLength": 2000
        },
        "brand_color": {
         "type": "object",
         "additionalProperties": false,
-        "description": "Six-digit hexadecimal brand colors used by the Invitation.",
+        "description": "Six-digit hex colors.",
         "properties": {
          "light": {
           "type": "string",
           "maxLength": 7,
-          "pattern": "^#[0-9a-fA-F]{6}$",
-          "description": "Required light-theme color, for example \"#2563eb\"."
+          "pattern": "^#[0-9a-fA-F]{6}$"
          },
          "dark": {
           "type": "string",
           "maxLength": 7,
-          "pattern": "^#[0-9a-fA-F]{6}$",
-          "description": "Optional dark-theme color, for example \"#60a5fa\"."
+          "pattern": "^#[0-9a-fA-F]{6}$"
          }
         },
         "required": [
@@ -2978,18 +2872,17 @@
        },
        "participant_interview_link": {
         "type": "boolean",
-        "description": "Give each participant a private, read-only link to their own Interview after they finish. Omit or false for no link."
+        "description": "True gives each participant a private read-only link to their finished interview. Default false."
        },
        "foreground_color": {
         "type": "string",
         "maxLength": 7,
         "pattern": "^#[0-9a-fA-F]{6}$",
-        "description": "Optional launcher and Invitation foreground color, for example \"#ffffff\". Omit it to choose black or white automatically for each brand color."
+        "description": "Omit for automatic black or white text."
        },
        "placement": {
         "type": "object",
         "additionalProperties": false,
-        "description": "Screen corner used for the launcher on desktop and mobile.",
         "properties": {
          "desktop": {
           "type": "string",
@@ -3022,7 +2915,7 @@
        "brand_color",
        "placement"
       ],
-      "description": "Participant-facing launcher configuration, or null to inherit the built-in compact launcher. Minimal passive example: {\"launcher\":{\"label\":\"Share feedback\",\"icon\":\"research\"},\"presentation_mode\":\"passive\",\"brand_color\":{\"light\":\"#2563eb\"},\"placement\":{\"desktop\":\"bottom-right\",\"mobile\":\"bottom-right\"}}.",
+      "description": "Invitation or null for the built-in compact launcher.",
       "examples": [
        {
         "launcher": {
@@ -3053,16 +2946,16 @@
         "enum": [
          1
         ],
-        "description": "Visibility contract version; use 1."
+        "description": "Placement format version."
        },
        "enabled": {
         "type": "boolean",
-        "description": "Whether this Study participates in automatic placement. false disables it without changing lifecycle status."
+        "description": "False disables automatic placement without changing status."
        },
        "rules": {
         "type": "array",
         "maxItems": 100,
-        "description": "Optional ordered page rules. Exclusions win before the most specific matching inclusion.",
+        "description": "Exclusions win, then the most specific inclusion.",
         "items": {
          "type": "object",
          "additionalProperties": false,
@@ -3073,7 +2966,7 @@
             "include",
             "exclude"
            ],
-           "description": "Whether a matching pathname is eligible or blocked.",
+           "description": "Allow or block matching pages.",
            "maxLength": 2000
           },
           "match": {
@@ -3082,7 +2975,7 @@
             "exact",
             "subtree"
            ],
-           "description": "exact matches one pathname; subtree also matches descendants.",
+           "description": "One path or its entire subtree.",
            "maxLength": 2000
           },
           "pathname": {
@@ -3090,7 +2983,7 @@
            "minLength": 1,
            "maxLength": 2000,
            "pattern": "^/(?!/)(?!.*//)(?!.*[?#\\\\])(?=[!-~]*$)(?!.*[\"<>^`{}])(?!(?:.*\\/)?(?:\\.|%2[eE]){1,2}(?:\\/|$))(?:$|.*[^/])$",
-           "description": "Absolute pathname beginning with /. Do not include origin, query, or fragment. Example: \"/docs\"."
+           "description": "Path starting with / without origin, query or fragment."
           }
          },
          "required": [
@@ -3103,7 +2996,6 @@
        "languages": {
         "type": "array",
         "maxItems": 20,
-        "description": "Optional supported widget-language allowlist.",
         "items": {
          "type": "string",
          "enum": [
@@ -3115,7 +3007,7 @@
           "zh-Hans",
           "ja"
          ],
-         "description": "Supported widget language code.",
+         "description": "Allowed widget locale.",
          "maxLength": 2000
         }
        },
@@ -3123,20 +3015,20 @@
         "type": "integer",
         "minimum": -1000000,
         "maximum": 1000000,
-        "description": "Placement priority; higher values win after route and language specificity. Use 0 unless explicit ordering is needed."
+        "description": "Higher wins after path and language specificity."
        },
        "order": {
         "type": "integer",
         "minimum": 0,
         "maximum": 1000000,
-        "description": "Stable project order; lower values win final ties. Use 0 for a single Study."
+        "description": "Lower wins final ties."
        }
       },
       "required": [
        "version",
        "enabled"
       ],
-      "description": "Visibility v1 object, or null to inherit enabled placement on all pages and supported languages. enabled:false opts out. Ranking applies exclusions, route specificity, language specificity, higher priority, then lower project order. Example: {\"version\":1,\"enabled\":true,\"rules\":[{\"effect\":\"include\",\"match\":\"subtree\",\"pathname\":\"/docs\"}],\"languages\":[\"en\"],\"priority\":0,\"order\":0}.",
+      "description": "Null inherits automatic placement on all pages and supported languages.",
       "examples": [
        {
         "version": 1,
@@ -3168,7 +3060,7 @@
       },
       "maxItems": 20,
       "uniqueItems": true,
-      "description": "Customer origins where the install-once Project widget runs. Use origins only, without a path, query, or fragment. A direct-link Invitation uses the first origin to build its shareable campaign URL; [] clears the list and revokes URL publication. Example: [\"https://app.example.com\"].",
+      "description": "Widget origins without paths, queries or fragments. Direct links use the first origin. [] clears origins and revokes URL publication.",
       "examples": [
        [
         "https://app.example.com"
@@ -3193,8 +3085,8 @@
   },
   {
    "name": "evidence_list",
-   "title": "Find user problems, quotes, and workarounds",
-   "description": "Searches Evidence from recorded sessions for user problems, needs, workarounds, or successful experiences. Returns paginated quotes, observations, and source references for review or grouping into Findings. Defaults to product_under_test; target_surface=\"all\" includes other areas.",
+   "title": "Search individual quotes and observations",
+   "description": "Searches visitor feedback across interviews for quotes and observations about a topic. Filters by study, interview, finding or search text. Defaults to the product under test. Other surfaces are available with target_surface set to all.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -3276,7 +3168,7 @@
     "additionalProperties": false
    },
    "annotations": {
-    "title": "Find user problems, quotes, and workarounds",
+    "title": "Search individual quotes and observations",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
@@ -3286,7 +3178,7 @@
   {
    "name": "evidence_get",
    "title": "Inspect a user quote or observed problem",
-   "description": "Returns one Evidence observation with its quote, observed behavior, interpretation, source interview and timestamp, page context, review state, and linked Findings. interviews.get_context provides the surrounding moment.",
+   "description": "Shows one observation with its quote, recorded behavior, interpretation, interview timestamp, review state and related findings.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -3318,7 +3210,7 @@
   {
    "name": "evidence_update",
    "title": "Annotate, dismiss, or restore evidence",
-   "description": "Replaces or clears an Evidence annotation, dismisses it with a reason, or restores it with dismissed=false. Returns the updated Evidence. Changes private UserTold review state and recalculates linked Findings when dismissal changes.",
+   "description": "Changes a private observation’s annotation or dismissal state. Dismissal requires a reason. Dismissing or restoring an observation recalculates related findings.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -3370,7 +3262,7 @@
   {
    "name": "findings_list",
    "title": "Find product problems backed by evidence",
-   "description": "Lists product problems and improvement opportunities collected from user tests and recordings. Returns paginated Findings with priority and supporting Interview/Evidence counts. Closed Findings are hidden by default; findings.get_evidence returns their sources.",
+   "description": "Lists grouped product issues and opportunities by project with priority and supporting interview counts. Closed findings are hidden by default.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -3451,8 +3343,8 @@
   },
   {
    "name": "findings_get_evidence",
-   "title": "Check the evidence behind a finding",
-   "description": "Returns a Finding's linked Evidence, Interview timestamps, uncertainty, related Findings, possible recurrence, and decision summary. Check truncation flags before editing, planning follow-up research, defining acceptance criteria, or sending it externally.",
+   "title": "Review sources for one finding",
+   "description": "Shows the evidence behind one finding to assess a possible fix. Includes quotes, timestamps, uncertainty, related issues and review history. Flags incomplete results.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -3480,7 +3372,7 @@
     "additionalProperties": false
    },
    "annotations": {
-    "title": "Check the evidence behind a finding",
+    "title": "Review sources for one finding",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
@@ -3490,7 +3382,7 @@
   {
    "name": "findings_create_from_evidence",
    "title": "Group evidence into a finding",
-   "description": "Creates a private backlog Finding from reviewed Evidence and calculates priority. Moves selected Evidence out of other active Findings while preserving link history. Mark it ready only after source review. Does not create a GitHub or Linear issue.",
+   "description": "Groups reviewed observations into a private backlog finding and calculates its priority. Moves the selected observations out of other active findings, preserving their link history.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -3541,7 +3433,7 @@
   {
    "name": "findings_update",
    "title": "Edit or mark a finding reviewed",
-   "description": "Overwrites supplied Finding fields and can attach or detach Evidence. Attaching Evidence moves it out of other active Findings while preserving link history. Set status=\"ready\" only after checking sources, grouping, product relevance, and uncertainty. Changes UserTold only; findings.send is the separate GitHub or Linear handoff.",
+   "description": "Edits a private finding or records a source review with status=\"ready\". Attaching evidence moves it from other active findings. No external issue is created.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -3631,8 +3523,8 @@
   },
   {
    "name": "interviews_list",
-   "title": "Find recorded sessions",
-   "description": "Lists recorded sessions (Interviews) from user tests and recording links, for review, download, or processing checks. A projectRef is sufficient. Returns paginated summaries and interviewRef values for context, artifact, and processing tools. Supports Study and Interview status filters and omits participant identity fields.",
+   "title": "Find individual interviews and recordings",
+   "description": "Lists interviews and Chrome recordings with start times and interview references. Filters by study, interview status or processing state. A completed interview does not prove a visitor completed the task. No visitor identities.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -3686,7 +3578,7 @@
     "additionalProperties": false
    },
    "annotations": {
-    "title": "Find recorded sessions",
+    "title": "Find individual interviews and recordings",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
@@ -3696,7 +3588,7 @@
   {
    "name": "interviews_get_context",
    "title": "Inspect what happened around a recorded moment",
-   "description": "Returns a limited transcript window and sanitized navigation/click events around timestamp_ms. Check truncation flags; interviews.get_artifacts provides the complete transcript and recordings.",
+   "description": "Shows nearby transcript lines and available navigation and click events around timestamp_ms in one interview. Coverage may be partial.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -3713,7 +3605,7 @@
      "timestamp_ms": {
       "type": "number",
       "minimum": 0,
-      "description": "Center of the time window in milliseconds"
+      "description": "Center of the time window in milliseconds. Use timestampMs from studies.get_results or timestamp_ms from evidence.list."
      },
      "window_seconds": {
       "type": "number",
@@ -3740,7 +3632,7 @@
   {
    "name": "interviews_get_artifacts",
    "title": "Get transcript and recording links",
-   "description": "Returns availability and resource links for a complete Interview transcript, audio, screen recording, and activity events, not file contents. Download transcript_text once for the exact transcript. Links expire after five minutes. Original captured content remains unchanged.",
+   "description": "Returns availability and five-minute download links for the full transcript, captions, participant audio, interviewer audio, screen recording and activity data. No file contents.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -3773,7 +3665,7 @@
   {
    "name": "interviews_processing_status",
    "title": "Check recording analysis progress",
-   "description": "Returns saved Interview processing and Evidence extraction status with result counts. Does not start processing; interviews.retry_processing starts a new attempt only for an eligible failure or stall.",
+   "description": "Reports processing and evidence extraction progress, failure state and result counts for one recording. No new analysis is started.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -3805,7 +3697,7 @@
   {
    "name": "interviews_retry_processing",
    "title": "Retry failed recording analysis",
-   "description": "Starts a new processing attempt after interviews.processing_status shows a durable failure or no progress for 24 hours. Replaces generated Evidence and preserves manual Evidence. Completion can email the owner according to their notification preferences. If the outcome is uncertain, check status and do not retry automatically.",
+   "description": "Restarts analysis after a durable failure or a 24-hour stall. Replaces generated evidence, preserves manual evidence and may email the owner. An uncertain outcome requires a status check before another attempt.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -3837,7 +3729,7 @@
   {
    "name": "findings_send",
    "title": "Send a finding to GitHub or Linear",
-   "description": "Sends an authorized reviewed Finding with linked Evidence to GitHub or Linear. Creates and returns an external issue, or returns the previously recorded issue. The configured destination is used unless the provider is explicitly set to \"github\" or \"linear\". The issue cannot be recalled.",
+   "description": "Creates an external GitHub or Linear issue for an approved, ready finding with evidence, or returns the existing issue. Uses the configured destination unless a provider is specified. Delivery cannot be recalled.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -3877,8 +3769,8 @@
   },
   {
    "name": "recordings_create_invitation",
-   "title": "Create a recording link for one person",
-   "description": "Creates a single-participant Chrome recording invitation in an existing project. Assigns the website and tasks, returns launchUrl and plain installation instructions. The participant needs no account; finishing automatically uploads to this project. Supply externalRef to make retries idempotent. Does not send invitations or make recordings public.",
+   "title": "Create a Chrome recording link in an existing project",
+   "description": "Creates a private Chrome extension recording link for one participant in an existing project using a task plan. A stable externalRef allows safe retries. No invitation is sent. The recording uploads on completion.",
    "inputSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -3946,8 +3838,8 @@
      "studyRef": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 200,
-      "description": "Filter by Study handle returned by studies.list."
+      "maxLength": 100,
+      "description": "Optional study handle from studies.list to attach this recording to."
      },
      "expiresInDays": {
       "type": "integer",
@@ -3961,7 +3853,7 @@
     ]
    },
    "annotations": {
-    "title": "Create a recording link for one person",
+    "title": "Create a Chrome recording link in an existing project",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
@@ -3970,8 +3862,8 @@
   },
   {
    "name": "recordings_create_website_invitation",
-   "title": "Create a recording link for any website",
-   "description": "Prepares feedback for a website in an authorized organization. Creates or reuses a private project for the complete website URL and returns a single-participant Chrome recording invitation. Default first-impression tasks are supplied when instructions are omitted. externalRef makes repeated assignment creation idempotent. The participant needs no UserTold account. Does not send invitations.",
+   "title": "Create a Chrome recording link from a website URL",
+   "description": "Creates or reuses a private project for a website URL and creates a Chrome extension recording link for one participant. Requires an organization and stable externalRef. Defaults to first-impression tasks. No invitation is sent.",
    "inputSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -4017,7 +3909,7 @@
     ]
    },
    "annotations": {
-    "title": "Create a recording link for any website",
+    "title": "Create a Chrome recording link from a website URL",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
@@ -4026,8 +3918,8 @@
   },
   {
    "name": "recordings_get_results",
-   "title": "Check a recording link and its result",
-   "description": "Returns an assigned recording status, interview reference, private organizer URL, and any enabled viewing link. Poll this for a known invitationRef; completed means source upload is durable, while transcription and analysis may still be processing. Does not expose other participant recordings.",
+   "title": "Check one invitation and recording upload",
+   "description": "Returns one recording invitation’s status, organizer link, available viewing link and interview reference. Completed means the upload finished. Analysis may still be pending.",
    "inputSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -4041,7 +3933,8 @@
      "invitationRef": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 200
+      "maxLength": 200,
+      "description": "The invitation.id returned when the recording link was created."
      }
     },
     "required": [
@@ -4050,7 +3943,7 @@
     ]
    },
    "annotations": {
-    "title": "Check a recording link and its result",
+    "title": "Check one invitation and recording upload",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
@@ -4060,7 +3953,7 @@
   {
    "name": "recordings_update_invitation",
    "title": "Share or revoke a recording link",
-   "description": "Explicitly changes recording invitation access. revoke stops invitation use and future uploads and revokes its viewing link. share creates a 30-day viewing link to a completed recording that anyone holding the link can open or embed. unshare revokes future viewing-link access; already issued media URLs expire within five minutes. Sharing rotates the prior link. Does not delete an interview.",
+   "description": "Changes access to one recording. Share rotates a 30-day link anyone with the link can open. Unshare disables it. Revoke also stops invitation use and uploads. Issued media URLs can last five more minutes. The interview remains stored.",
    "inputSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -4074,7 +3967,8 @@
      "invitationRef": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 200
+      "maxLength": 200,
+      "description": "The invitation.id returned when the recording link was created."
      },
      "action": {
       "type": "string",

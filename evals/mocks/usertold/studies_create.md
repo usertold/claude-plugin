@@ -1,1 +1,8 @@
-{"studyRef":"new-study","title":"{{input.title}}","status":"draft","note":"Saved as a draft. Collection is not active."}
+{
+  "studyRef": "new-study",
+  "title": "Choose a plan for five people",
+  "status": "draft",
+  "intakeRef": null,
+  "targetFindingRefs": [],
+  "idempotentMatch": false
+}

@@ -5,9 +5,11 @@ description: Use when a UserTold study needs to reach participants — installin
 
 # Launch a UserTold study
 
-Get a drafted Study in front of real participants: **Install → Verify → Publish**. Every step before publishing is safe to repeat. Publishing changes what visitors see on the user's site, so it always waits for an explicit go-ahead.
+Get a drafted Study in front of real participants: **Install → Verify → Publish**. Check the existing configuration before making changes. Publishing changes what visitors see on the user's site, so it always waits for an explicit go-ahead.
 
 The UserTold MCP tools must be connected. If they are missing, tell the user to authorize UserTold (`/mcp` in Claude Code, or add the UserTold connector in Claude.ai) and stop.
+
+For an existing draft, a launch URL identifies the page to verify. It does not request a change to allowed sites. **Keep an empty `allowedOrigins` list empty.** Never propose a domain restriction just because a URL was given. If the owner explicitly asks to change placement, show the proposed change separately.
 
 ## 1. Find the project and study
 
@@ -27,7 +29,7 @@ Call `projects.list`, then `studies.list` for the project. If there is no Study 
 2. Install it **once** in the shared layout so it loads on every page. The same snippet serves every Study in the project. There is no per-study install.
    - If you can edit the user's codebase, find the root layout or document template and add the tag there. Follow the framework's own way of adding third-party scripts. In Next.js that is `next/script`, in Rails the application layout, in a plain site the shared `<head>`.
    - Otherwise, give the user the snippet and say where it goes.
-3. Leave `allowedOrigins` empty. That is the default, and it lets the Study run wherever the widget is installed. The widget only runs where the project snippet is installed, so don't propose restricting origins yourself; set them only when the user asks to. Once the list is set, every origin the widget should run on must be in it, origin only, e.g. `https://app.example.com`.
+3. Preserve existing `allowedOrigins` and page rules, including a single page saved via `website`. Empty origins allow any site carrying the snippet. Never clear or expand an existing restriction without approval. Use origins without paths and keep pathnames in `visibility.rules`.
 4. If the site sets a source-allowlist Content-Security-Policy, add the widget origins to the directives it already defines:
    ```text
    script-src https://usertold.ai https://assets.usertold.ai
@@ -42,9 +44,9 @@ Ask the user to confirm the change is deployed, then call `projects.verify_widge
 ## 5. Place the invitation
 
 - **Pages**: `visibility.rules` include or exclude pathnames. `subtree` covers descendants, and exclusions win. `null` means every page.
-- **Invitation**: `passive` shows a small launcher. `contextual` opens a panel with a headline and call to action. `direct_link` is for shared links. `contextual` and `direct_link` need `panel.headline` and `panel.cta`. Every invitation also needs `launcher.label` and `launcher.icon`, `brand_color.light` (hex), and `placement.desktop`/`placement.mobile`; ask for the user's brand color. Write invitation copy in the user's voice, short and specific about time and purpose.
+- **Invitation**: `passive` shows a small launcher. `contextual` opens a panel with a headline and call to action. `direct_link` is for shared links. `contextual` and `direct_link` need `panel.headline` and `panel.cta`. Keep the built-in launcher if no customization is requested. Every custom invitation also needs `launcher.label` and `launcher.icon`, `brand_color.light` (hex), and `placement.desktop`/`placement.mobile`; ask for the user's brand color. Write invitation copy in the user's voice, short and specific about time and purpose.
 
-Show the user the planned placement and copy before saving it with `studies.update`.
+Show the user the planned placement and copy. Save only approved changes with `studies.update`. Omit the script and all unchanged fields.
 
 ## 6. Publish, only on explicit approval
 
