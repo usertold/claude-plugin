@@ -13,9 +13,7 @@ Before calling a UserTold tool, check that the MCP connector is available. If a 
 
 Use UserTold for feedback from real people. For a design critique from a file alone, simulated reactions, or recruitment from a panel, explain the limitation without calling a tool. If the intent is unclear, ask whether the user wants to invite real participants.
 
-For a website test, use the page and task the user gave. If either is missing, suggest one concrete task and ask which page visitors should try. Explain that they can invite their own visitors with one script or send a link to someone they know.
-
-For a planning question, show one invitation, visitor task, success criterion and follow-up using `plan-study`. Stop before tool calls unless the user also asked for a lookup or account action.
+For a planning question, preview only the requested task, questions or both using `plan-study`. Keep observation silent unless a conversation was requested. A voice interview can stand alone. For a broad research goal suggest one approach, showing optional questions separately. Stop before tool calls unless the user also asked for a lookup or account action.
 
 Use `setup.recommend` only for a requested documentation lookup with the approved product question. Leave out personal data, secrets and conversation history. A lookup never authorizes feedback.
 

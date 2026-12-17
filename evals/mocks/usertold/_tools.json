@@ -991,7 +991,7 @@
   {
    "name": "studies_create",
    "title": "Draft a website interview",
-   "description": "Saves a draft website interview from a task and goal, or a title and full script. Validates the script without running it. A direct-link invitation creates a revocable link. Collection stays off.",
+   "description": "Saves a validated draft with a silent task, voice questions, or both in that order. No questions are added. Custom flows take a title and script. A direct-link invitation creates a revocable link. Collection stays off.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -1005,13 +1005,24 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 300,
-      "description": "Visitor task, e.g. \"Choose a plan for a team of five.\" Pair with goal. Omit script and goals."
+      "description": "Task to observe silently, e.g. \"Choose a plan for a team of five.\" Omit for questions alone."
      },
      "goal": {
       "type": "string",
       "minLength": 1,
       "maxLength": 2000,
-      "description": "What to learn, e.g. \"Can visitors tell which plan covers five seats?\""
+      "description": "Optional research goal. Does not add interview questions."
+     },
+     "questions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 500
+      },
+      "description": "Voice questions in order, alone or after the task. Omit for observation only."
      },
      "followUpQuestions": {
       "type": "array",
@@ -1022,7 +1033,7 @@
        "minLength": 1,
        "maxLength": 500
       },
-      "description": "Questions after the task. Defaults to asking what the visitor would change."
+      "description": "Legacy alias for questions after a task. Never combine with questions."
      },
      "website": {
       "type": "string",
@@ -1038,7 +1049,7 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 300,
-      "description": "Study title. Defaults to task. Required with a full script."
+      "description": "Defaults to the task or first short question. Required with a full script."
      },
      "handle": {
       "type": "string",
