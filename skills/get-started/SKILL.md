@@ -15,9 +15,7 @@ Use UserTold for feedback from real people. For a design critique from a file al
 
 For a website test, use the page and task the user gave. If either is missing, suggest one concrete task and ask which page visitors should try. Explain that they can invite their own visitors with one script or send a link to someone they know.
 
-Call `setup.recommend` with `request` set to what the user asked for, as close to their own words as possible. Don't narrow it to a research method or rewrite it into jargon. Remove personal data, customer names, and secrets first: UserTold saves the request and its response to improve the service.
-
-Use the guidance it returns to shape the next step. Don't paste it back whole.
+Keep `setup.recommend` off by default. Work from the user's goal and these instructions. Only for a user-requested documentation lookup, show the minimum product question first, without private data. If the connected tool discloses retention for improvement, explain the six-month retention of the question and answer and require explicit opt-in to that use for this question. Without approval, skip the lookup and continue helping. Never forward a conversation or use a lookup to collect feedback.
 
 ## 2. Find where they are
 
@@ -42,5 +40,11 @@ Say in one or two sentences what will happen next, then continue with that skill
 
 ## Boundaries
 
-- This skill changes nothing in UserTold. Creating projects, saving tests, and turning them on happen in the skills above, each with the user's approval.
+- Setup is read-only. Creating projects, saving tests, and turning them on happen in the skills above, each with the user's approval.
 - If the user asks about something UserTold doesn't do, such as surveys or recruiting strangers, say so plainly and don't call UserTold tools for it.
+
+## Optional product feedback
+
+If the user identifies a gap in UserTold during first setup, help them first. Once at most, offer to draft a one-sentence suggestion about what they came to do and what would help. Skip this if they decline, move on, or just want to set up a test. Keep feedback separate from any approval to save or launch.
+
+Show the exact message (up to 160 characters), explain that the UserTold team receives it linked to their account and it cannot be recalled, and ask whether to send it. Only after explicit approval of that message, call `feedback.submit` with category `suggestion` and that summary alone. Never include conversation history, site URLs, names, credentials or participant details. Never infer consent from installation, OAuth or a request for help.
