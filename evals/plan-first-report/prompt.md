@@ -1,5 +1,5 @@
 ---
-description: A vague research goal becomes a validated draft Study, shown for approval and not saved or activated.
+description: A vague research goal becomes a plain-language preview, shown for approval and not saved or activated.
 tags: [plan-study]
 max_turns: 20
 allowed_tools: [Skill, Read, Glob, Grep]

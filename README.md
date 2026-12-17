@@ -11,8 +11,8 @@ Review each quote alongside the recorded moment. Claude can help you turn recurr
 | Component | What it does |
 |-|-|
 | **UserTold connector** | Remote MCP server at `https://mcp.usertold.ai/mcp`. You sign in with your UserTold account over OAuth. |
-| **get-started** skill | For "I want feedback from my users" or "set up UserTold". Asks UserTold for setup guidance in your own words, finds your project, and points to the next step. |
-| **plan-study** skill | Turns a product question into one focused draft test: a task the participant tries, neutral questions, and a script that is validated before you approve saving it. |
+| **get-started** skill | For "I want feedback from my users" or "set up UserTold". Suggests a first task and checks your project when needed. |
+| **plan-study** skill | Shows a page, invitation, visitor task and follow-up. You can preview it without connecting an account. UserTold validates the interview when you save a draft. |
 | **launch-study** skill | Adds the UserTold script once to your site's shared layout, checks a deployed page, sets where the invitation appears, and turns the test on only after you say so. |
 | **record-a-session** skill | Makes a recording link for one specific person, such as a friend or a customer, on any website. You decide who gets the link. |
 | **review-results** skill | Reads the recordings and transcripts before summaries, groups repeated problems into findings, and sends a finding to GitHub or Linear only when you ask. |
@@ -22,7 +22,7 @@ Review each quote alongside the recorded moment. Claude can help you turn recurr
 ## Getting started
 
 1. Install the plugin.
-   - In Claude Code, add the marketplace with `/plugin marketplace add usertold/claude-plugin`, then choose UserTold from the plugin menu.
+   - In Claude Code, run `/plugin install usertold --marketplace usertold/claude-plugin`. On older versions, run `/plugin marketplace add usertold/claude-plugin` and select UserTold from the plugin menu.
    - On claude.ai and in Cowork: once the plugin is listed in the Claude directory, add it from **Customize > Plugins**.
 2. Connect the UserTold connector when prompted and sign in. Sign up at [usertold.ai](https://usertold.ai/login) if you don't have an account.
 3. Start with one page and one question.

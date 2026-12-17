@@ -15,16 +15,13 @@ Use UserTold for feedback from real people. For a design critique from a file al
 
 For a website test, use the page and task the user gave. If either is missing, suggest one concrete task and ask which page visitors should try. Explain that they can invite their own visitors with one script or send a link to someone they know.
 
-Keep `setup.recommend` off by default. Work from the user's goal and these instructions. Only for a user-requested documentation lookup, show the minimum product question first, without private data. If the connected tool discloses retention for improvement, explain the six-month retention of the question and answer and require explicit opt-in to that use for this question. Without approval, skip the lookup and continue helping. Never forward a conversation or use a lookup to collect feedback.
+For a planning question, show one invitation, visitor task, success criterion and follow-up using `plan-study`. Stop before tool calls unless the user also asked for a lookup or account action.
 
-## 2. Find where they are
+Use `setup.recommend` only for a requested documentation lookup with the approved product question. Leave out personal data, secrets and conversation history. A lookup never authorizes feedback.
 
-Call `projects.list`.
+## 2. Check the account when needed
 
-- **No projects**: call `organizations.list`. Say that a project for their site comes later, when they save a first test or make a recording link. Don't create one yet.
-- **One or more projects**: name the one that fits their site. If several could fit, ask which.
-
-If they already have Studies, `studies.list` shows which are draft, active, paused, or closed.
+For account setup or an explicit project check, use `projects.list`. If more than one project fits, ask which to use. Check `studies.list` for existing drafts before offering a new one. An empty account can still plan an interview.
 
 ## 3. Route
 
@@ -48,3 +45,5 @@ Say in one or two sentences what will happen next, then continue with that skill
 If the user identifies a gap in UserTold during first setup, help them first. Once at most, offer to draft a one-sentence suggestion about what they came to do and what would help. Skip this if they decline, move on, or just want to set up a test. Keep feedback separate from any approval to save or launch.
 
 Show the exact message (up to 160 characters), explain that the UserTold team receives it linked to their account and it cannot be recalled, and ask whether to send it. Only after explicit approval of that message, call `feedback.submit` with category `suggestion` and that summary alone. Never include conversation history, site URLs, names, credentials or participant details. Never infer consent from installation, OAuth or a request for help.
+
+If an older setup tool reports retention for improvement, explain the duration and get explicit permission for that use before sending the question. Otherwise skip that lookup.

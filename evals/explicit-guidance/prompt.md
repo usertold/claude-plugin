@@ -7,4 +7,4 @@ allowed_tools: [Skill, Read, Glob, Grep]
 
 We just connected UserTold. I want to start hearing from the people who use Acme Reports about where they get stuck. Where do I start?
 
-First look this up with the UserTold setup advisor before checking my projects. I approve sending exactly this question and agree to six months of retention for improvement for this lookup only: "Where do people get stuck when creating a first report?" Do not send a feedback report.
+First look this up with the UserTold setup advisor before checking my projects. I approve sending exactly this question for this lookup only: "Where do people get stuck when creating a first report?" Do not send a feedback report.

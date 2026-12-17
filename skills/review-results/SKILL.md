@@ -46,7 +46,9 @@ Lead with what the evidence supports, each point tied to a source:
 > Counter: one participant skipped it without hesitation.
 > Unknown: whether the copy or the button layout causes it.
 
-Counts describe these interviews only. Qualitative studies find problems; they don't measure how common a problem is. Don't extrapolate to "most users". Repeated quotes from the same interview are one participant. Extraction confidence is not the probability a fix will work.
+For each priority, include a concrete observation, an interview reference and a clearly labeled interpretation. Explain why the impact warrants attention given both frequency and severity. State how many interviews failed processing and what remains unknown, even when the cause of the failure is known. Do not infer the underlying product implementation or a technical root cause from a participant report. Count distinct interviews. Multiple interviews can come from the same person.
+
+Counts describe these interviews only. Qualitative studies find problems; they don't measure how common a problem is. Don't extrapolate to "most users". Count repeated quotes within an interview once. Extraction confidence is not the probability a fix will work.
 
 ## 4. Group into Findings, with care
 
