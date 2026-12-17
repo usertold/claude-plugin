@@ -54,7 +54,6 @@
      "category",
      "summary"
     ],
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
     "additionalProperties": false
    },
    "annotations": {
@@ -82,8 +81,7 @@
     "required": [
      "request"
     ],
-    "additionalProperties": false,
-    "$schema": "https://json-schema.org/draft/2020-12/schema"
+    "additionalProperties": false
    },
    "annotations": {
     "title": "Plan a user test from a product question",
@@ -108,7 +106,6 @@
      }
     },
     "required": [],
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
     "additionalProperties": false
    },
    "annotations": {
@@ -134,7 +131,6 @@
      }
     },
     "required": [],
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
     "additionalProperties": false
    },
    "annotations": {
@@ -180,7 +176,6 @@
      "organizationRef",
      "name"
     ],
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
     "additionalProperties": false
    },
    "annotations": {
@@ -208,7 +203,6 @@
     "required": [
      "projectRef"
     ],
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
     "additionalProperties": false
    },
    "annotations": {
@@ -247,8 +241,7 @@
      "projectRef",
      "url"
     ],
-    "additionalProperties": false,
-    "$schema": "https://json-schema.org/draft/2020-12/schema"
+    "additionalProperties": false
    },
    "annotations": {
     "title": "Check the website snippet on a page",
@@ -861,7 +854,6 @@
     "required": [
      "script"
     ],
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
     "additionalProperties": false
    },
    "annotations": {
@@ -918,7 +910,6 @@
     "required": [
      "projectRef"
     ],
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
     "additionalProperties": false
    },
    "annotations": {
@@ -988,8 +979,7 @@
      "projectRef",
      "studyRef"
     ],
-    "additionalProperties": false,
-    "$schema": "https://json-schema.org/draft/2020-12/schema"
+    "additionalProperties": false
    },
    "annotations": {
     "title": "Review user test results",
@@ -1021,7 +1011,6 @@
      "projectRef",
      "studyRef"
     ],
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
     "additionalProperties": false
    },
    "annotations": {
@@ -2014,7 +2003,7 @@
            "type": "string",
            "minLength": 1,
            "maxLength": 2000,
-           "pattern": "^/(?!/)(?!.*//)(?!.*[?#\\\\])(?=[\\x21-\\x7E]*$)(?!.*[\"<>^`{}])(?!(?:.*\\/)?(?:\\.|%2[eE]){1,2}(?:\\/|$))(?:$|.*[^/])$",
+           "pattern": "^/(?!/)(?!.*//)(?!.*[?#\\\\])(?=[!-~]*$)(?!.*[\"<>^`{}])(?!(?:.*\\/)?(?:\\.|%2[eE]){1,2}(?:\\/|$))(?:$|.*[^/])$",
            "description": "Absolute pathname beginning with /. Do not include origin, query, or fragment. Example: \"/docs\"."
           }
          },
@@ -2107,7 +2096,6 @@
      "title",
      "script"
     ],
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
     "additionalProperties": false
    },
    "annotations": {
@@ -3101,7 +3089,7 @@
            "type": "string",
            "minLength": 1,
            "maxLength": 2000,
-           "pattern": "^/(?!/)(?!.*//)(?!.*[?#\\\\])(?=[\\x21-\\x7E]*$)(?!.*[\"<>^`{}])(?!(?:.*\\/)?(?:\\.|%2[eE]){1,2}(?:\\/|$))(?:$|.*[^/])$",
+           "pattern": "^/(?!/)(?!.*//)(?!.*[?#\\\\])(?=[!-~]*$)(?!.*[\"<>^`{}])(?!(?:.*\\/)?(?:\\.|%2[eE]){1,2}(?:\\/|$))(?:$|.*[^/])$",
            "description": "Absolute pathname beginning with /. Do not include origin, query, or fragment. Example: \"/docs\"."
           }
          },
@@ -3193,7 +3181,6 @@
      "projectRef",
      "studyRef"
     ],
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
     "additionalProperties": false
    },
    "annotations": {
@@ -3286,7 +3273,6 @@
     "required": [
      "projectRef"
     ],
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
     "additionalProperties": false
    },
    "annotations": {
@@ -3319,7 +3305,6 @@
      "projectRef",
      "signalId"
     ],
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
     "additionalProperties": false
    },
    "annotations": {
@@ -3372,8 +3357,7 @@
      "projectRef",
      "signalId"
     ],
-    "additionalProperties": false,
-    "$schema": "https://json-schema.org/draft/2020-12/schema"
+    "additionalProperties": false
    },
    "annotations": {
     "title": "Annotate, dismiss, or restore evidence",
@@ -3455,8 +3439,7 @@
     "required": [
      "projectRef"
     ],
-    "additionalProperties": false,
-    "$schema": "https://json-schema.org/draft/2020-12/schema"
+    "additionalProperties": false
    },
    "annotations": {
     "title": "Find product problems backed by evidence",
@@ -3494,7 +3477,6 @@
      "projectRef",
      "findingRef"
     ],
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
     "additionalProperties": false
    },
    "annotations": {
@@ -3546,8 +3528,7 @@
      "title",
      "signalIds"
     ],
-    "additionalProperties": false,
-    "$schema": "https://json-schema.org/draft/2020-12/schema"
+    "additionalProperties": false
    },
    "annotations": {
     "title": "Group evidence into a finding",
@@ -3638,8 +3619,7 @@
      "projectRef",
      "findingRef"
     ],
-    "additionalProperties": false,
-    "$schema": "https://json-schema.org/draft/2020-12/schema"
+    "additionalProperties": false
    },
    "annotations": {
     "title": "Edit or mark a finding reviewed",
@@ -3703,7 +3683,6 @@
     "required": [
      "projectRef"
     ],
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
     "additionalProperties": false
    },
    "annotations": {
@@ -3748,7 +3727,6 @@
      "interviewRef",
      "timestamp_ms"
     ],
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
     "additionalProperties": false
    },
    "annotations": {
@@ -3782,8 +3760,7 @@
      "projectRef",
      "interviewRef"
     ],
-    "additionalProperties": false,
-    "$schema": "https://json-schema.org/draft/2020-12/schema"
+    "additionalProperties": false
    },
    "annotations": {
     "title": "Get transcript and recording links",
@@ -3815,7 +3792,6 @@
      "projectRef",
      "interviewRef"
     ],
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
     "additionalProperties": false
    },
    "annotations": {
@@ -3848,7 +3824,6 @@
      "projectRef",
      "interviewRef"
     ],
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
     "additionalProperties": false
    },
    "annotations": {
@@ -3890,7 +3865,6 @@
      "projectRef",
      "findingRef"
     ],
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
     "additionalProperties": false
    },
    "annotations": {
@@ -3984,8 +3958,7 @@
     "required": [
      "projectRef",
      "plan"
-    ],
-    "$schema": "https://json-schema.org/draft/2020-12/schema"
+    ]
    },
    "annotations": {
     "title": "Create a recording link for one person",
@@ -4041,8 +4014,7 @@
      "organizationRef",
      "externalRef",
      "targetUrl"
-    ],
-    "$schema": "https://json-schema.org/draft/2020-12/schema"
+    ]
    },
    "annotations": {
     "title": "Create a recording link for any website",
@@ -4075,8 +4047,7 @@
     "required": [
      "projectRef",
      "invitationRef"
-    ],
-    "$schema": "https://json-schema.org/draft/2020-12/schema"
+    ]
    },
    "annotations": {
     "title": "Check a recording link and its result",
@@ -4120,8 +4091,7 @@
      "projectRef",
      "invitationRef",
      "action"
-    ],
-    "$schema": "https://json-schema.org/draft/2020-12/schema"
+    ]
    },
    "annotations": {
     "title": "Share or revoke a recording link",

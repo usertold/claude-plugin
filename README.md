@@ -53,9 +53,9 @@ Participant recordings and transcripts are processed under the UserTold [Privacy
 
 ## Testing the plugin
 
-The cases in `evals/` use mock responses for every UserTold tool. Run Claude Code’s plugin evaluations from the repository root with `--no-publish` to keep the report local. Otherwise Claude Code may publish the report to claude.ai. For a repeatability check, use three runs and two parallel jobs.
+The cases in `evals/` use mock responses for every UserTold tool. Choose local-only reporting for Claude Code plugin evaluations. Otherwise Claude Code may publish the report to claude.ai. For a repeatability check, use three runs and two parallel jobs.
 
-Refresh the tool definitions in `evals/mocks/usertold/_tools.json` when the server’s tool titles, descriptions, or schemas change.
+Refresh the tool definitions in `evals/mocks/usertold/_tools.json` when the server’s tool titles, descriptions, or schemas change. Omit repeated schema dialect links and use literal printable ranges in path patterns.
 
 ## Support
 
