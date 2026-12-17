@@ -1,5 +1,11 @@
 # Choose a custom flow
 
+## Older servers
+
+If `studies.create` does not advertise `questions`, older task shortcuts can add an unwanted conversation. Use `title` and a version 2 `script` matching the approved plan. Use one `observe` with the supplied instruction for a silent task. Use one `talk` for voice questions, with the exact ordered questions and their limit in `talk.system_prompt`. Include both in that order only when requested. Use `goals: []` within the script when no goal was supplied. Preserve the approved URL or exact placement. Never add a welcome, closing or follow-up just to fit a template.
+
+## Custom design
+
 | The question is about… | Shape | `talk.research_mode` |
 |-|-|-|
 | A real task: onboarding, setup, checkout, pricing choice | `speak → observe → talk → speak` | `usability_debrief` |
@@ -27,4 +33,4 @@ Use StudyScriptV2: `{"version": 2, "goals": [...], "segments": [...]}`. Every se
 
 Use the user's real product names and terms. Don't invent features, pages, or URLs. When you don't know a completion URL, leave `advance_when` out (participants press Done, and `max_duration_s` bounds the task) and say that a URL rule can be added later.
 
-Use `studies.validate_script` for explicit validation or a custom script before saving. Resolve errors. For an approved new draft, send `title` and `script` instead of `task`, `goal` or `followUpQuestions`. Use `website` if supported for a single page. Otherwise use the approved origin in `allowedOrigins` and an exact pathname in `visibility.rules`. Do not mix the two placement formats. Show JSON only on request.
+Use `studies.validate_script` for explicit validation or a custom script before saving. Resolve errors. For an approved new draft, send `title` and `script` instead of `task`, `questions`, `goal` or `followUpQuestions`. Use `website` if supported for a single page. Otherwise use the approved origin in `allowedOrigins` and an exact pathname in `visibility.rules`. Do not mix the two placement formats. Show JSON only on request.

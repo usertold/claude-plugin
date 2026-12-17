@@ -38,7 +38,7 @@ Never turn a pause into "the user was confused" without a quote that says so. Lo
 
 ## 3. Report
 
-Lead with what the evidence supports, each point tied to a source:
+Start with the recommended priority and why it matters. Explicitly state that a small qualitative sample cannot establish prevalence. Include the number of failed interviews. For each issue separate what the participant said and did from your interpretation. Avoid unsupported technical causes even as guesses. Tie each point to a source.
 
 > **Invite step reads as mandatory** (3 of 5 interviews)
 > Said: "I thought I had to invite someone before I could continue." (interview `abc`, 4:12)

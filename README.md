@@ -12,7 +12,7 @@ Review each quote alongside the recorded moment. Claude can help you turn recurr
 |-|-|
 | **UserTold connector** | Remote MCP server at `https://mcp.usertold.ai/mcp`. You sign in with your UserTold account over OAuth. |
 | **get-started** skill | For "I want feedback from my users" or "set up UserTold". Suggests a first task and checks your project when needed. |
-| **plan-study** skill | Shows a page, invitation, visitor task and follow-up. You can preview it without connecting an account. UserTold validates the interview when you save a draft. |
+| **plan-study** skill | Preview a silent task, voice questions, or both. You choose the steps. You can preview it without connecting an account. UserTold validates the interview when you save a draft. |
 | **launch-study** skill | Adds the UserTold script once to your site's shared layout, checks a deployed page, sets where the invitation appears, and turns the test on only after you say so. |
 | **record-a-session** skill | Makes a recording link for one specific person, such as a friend or a customer, on any website. You decide who gets the link. |
 | **review-results** skill | Reads the recordings and transcripts before summaries, groups repeated problems into findings, and sends a finding to GitHub or Linear only when you ask. |
@@ -25,7 +25,9 @@ Review each quote alongside the recorded moment. Claude can help you turn recurr
    - In Claude Code, run `/plugin install usertold --marketplace usertold/claude-plugin`. On older versions, run `/plugin marketplace add usertold/claude-plugin` and select UserTold from the plugin menu.
    - On claude.ai and in Cowork: once the plugin is listed in the Claude directory, add it from **Customize > Plugins**.
 2. Connect the UserTold connector when prompted and sign in. Sign up at [usertold.ai](https://usertold.ai/login) if you don't have an account.
-3. Start with one page and one question.
+3. Choose what to observe or ask.
+   - "Have visitors choose a plan for five people on /pricing. Just watch, no questions."
+   - "Ask visitors what they came here to do and what was missing. No task."
    - "On /signup, invite new visitors to create an account and ask what confused them. Show me the invitation and installation steps before anything goes live."
    - "Put the onboarding test live on app.example.com."
    - "Get a recording of a customer trying our pricing page."
