@@ -11,7 +11,7 @@ The UserTold MCP tools must be connected. If they are missing, tell the user to 
 
 ## 1. Pin down the decision
 
-For any new research goal, start with `setup.recommend`: pass the user's request in their own words, minus personal data and secrets. UserTold saves that request and its response for service improvement. Skip it only when the user is editing a Study that already exists. If the `get-started` skill already called it in this conversation for the same goal, reuse that answer.
+Keep `setup.recommend` off by default. Work from the user's goal and these instructions. Only for a user-requested documentation lookup, show the minimum product question first, without private data. If the connected tool discloses retention for improvement, explain the six-month retention of the question and answer and require explicit opt-in to that use for this question. Without approval, skip the lookup and continue helping. Never forward a conversation or use a lookup to collect feedback.
 
 A good study rests on four things:
 

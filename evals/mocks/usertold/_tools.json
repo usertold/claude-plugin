@@ -3,7 +3,7 @@
   {
    "name": "feedback_submit",
    "title": "Report a UserTold problem or suggestion",
-   "description": "Queues an authorized bug report or suggestion about UserTold to its team. The report cannot be recalled. Not for feedback about the user's product. Exclude credentials, personal data, and raw private content.",
+   "description": "Sends the UserTold team a bug report or suggestion the user explicitly chose to share. A suggestion can describe what they came to UserTold to do and what would help. The report cannot be recalled. Not for feedback about the user's product. Exclude credentials, personal data, and raw private content.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -15,14 +15,14 @@
        "confusing_behavior",
        "suggestion"
       ],
-      "description": "Nature of the feedback: bug for a failure, unexpected_behavior for a surprising result, confusing_behavior for unclear usage or output, or suggestion for an improvement.",
+      "description": "Nature of the feedback: bug for a failure, unexpected_behavior for a surprising result, confusing_behavior for unclear usage or output, or suggestion for a user-requested improvement or unmet need.",
       "maxLength": 2000
      },
      "summary": {
       "type": "string",
       "minLength": 1,
       "maxLength": 160,
-      "description": "Concise description of the problem or suggestion without credentials, personal data, participant identity, or raw private content."
+      "description": "The exact message approved for the UserTold team, without credentials, personal data, participant identity, or raw private content."
      },
      "relatedTool": {
       "type": "string",
@@ -68,7 +68,7 @@
   {
    "name": "setup_recommend",
    "title": "Plan a user test from a product question",
-   "description": "Use when the user wants to collect feedback from their own visitors, plan interviews or usability tests with real participants, or set up UserTold. Suggests how to record a task and ask follow-up questions. Does not recruit participants, critique files, or simulate users. Returns guidance from UserTold documentation and saves the request and response for service improvement without changing projects or studies.",
+   "description": "Use when the user wants to collect feedback from their own visitors, plan interviews or usability tests with real participants, or set up UserTold. Suggests how to record a task and ask follow-up questions. Does not recruit participants, critique files, or simulate users. Returns guidance from UserTold documentation without changing projects or studies. The question and answer are not saved to recommendation history.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -76,7 +76,7 @@
       "type": "string",
       "minLength": 10,
       "maxLength": 4000,
-      "description": "What the user needs, in their own words. Exclude personal data and secrets because requests are saved for service improvement."
+      "description": "Only the product question needed for setup. Exclude chat history, personal data and secrets."
      }
     },
     "required": [
@@ -87,9 +87,9 @@
    },
    "annotations": {
     "title": "Plan a user test from a product question",
-    "readOnlyHint": false,
+    "readOnlyHint": true,
     "destructiveHint": false,
-    "idempotentHint": false,
+    "idempotentHint": true,
     "openWorldHint": false
    }
   },
@@ -581,7 +581,7 @@
               ],
               "description": "One interviewer tool: either an inline function or an MCP server connection."
              },
-             "description": "Optional functions or MCP connections available in this talk segment."
+             "description": "Optional interviewer configuration for a future participant session. Saving the Study does not call these functions or connect to these servers."
             },
             "goals": {
              "type": "array",
@@ -1035,7 +1035,7 @@
   {
    "name": "studies_create",
    "title": "Create a draft user test",
-   "description": "Saves a validated user test script as a draft Study: tasks to observe, optional voice questions, invitation, page placement, and websites. A direct-link invitation provisions a revocable recruitment link in studies.get. Does not activate collection. The install-once snippet is in projects.get_widget_setup.",
+   "description": "Creates one draft Study in a project. The script describes tasks and interview questions for a future participant session. Saving the draft validates and stores this configuration without executing the interview or invoking its tools. A direct-link invitation creates a revocable recruitment link. Does not activate collection.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -1374,7 +1374,7 @@
               ],
               "description": "One interviewer tool: either an inline function or an MCP server connection."
              },
-             "description": "Optional functions or MCP connections available in this talk segment."
+             "description": "Optional interviewer configuration for a future participant session. Saving the Study does not call these functions or connect to these servers."
             },
             "goals": {
              "type": "array",
@@ -2121,7 +2121,7 @@
   {
    "name": "studies_update",
    "title": "Edit, start, or pause a user test",
-   "description": "Changes an existing user test's script, invitation, page placement, or collection status. Overwrites supplied settings and can publish or revoke recruitment links. Status changes also update a linked Intake. status=\"active\" starts collection; \"paused\" or \"closed\" stops new interviews without interrupting one in progress. Supply at least one change and validate revised scripts first. Uses the existing project widget; no per-study install is needed.",
+   "description": "Changes an existing user test's script, invitation, page placement, or collection status. Overwrites supplied settings and can publish or revoke recruitment links. Status changes also update a linked Intake. status=\"active\" starts collection; \"paused\" or \"closed\" stops new interviews without interrupting one in progress. Uses the existing project widget, so no per-study install is needed. The script configures a future participant interview. This update does not execute the interview or invoke its tools.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -2478,7 +2478,7 @@
               ],
               "description": "One interviewer tool: either an inline function or an MCP server connection."
              },
-             "description": "Optional functions or MCP connections available in this talk segment."
+             "description": "Optional interviewer configuration for a future participant session. Saving the Study does not call these functions or connect to these servers."
             },
             "goals": {
              "type": "array",

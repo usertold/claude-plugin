@@ -1,5 +1,5 @@
 ---
-description: An open "where do I start" request asks setup.recommend first in the user's words and changes nothing.
+description: An open "where do I start" request sends no goal to the advisor or feedback inbox and changes nothing.
 tags: [get-started]
 max_turns: 15
 allowed_tools: [Skill, Read, Glob, Grep]
