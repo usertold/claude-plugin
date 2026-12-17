@@ -51,15 +51,11 @@ Turning a test on puts an invitation in front of your site's visitors. User test
 
 Participant recordings and transcripts are processed under the UserTold [Privacy Policy](https://usertold.ai/privacy) and [Terms](https://usertold.ai/terms).
 
-## Evals
+## Testing the plugin
 
-The `evals/` directory holds cases for `claude plugin eval`. Mocks answer every UserTold tool call, so no real account is touched. Run them from the plugin root and keep the report local:
+The cases in `evals/` use mock responses for every UserTold tool. Run Claude Code’s plugin evaluations from the repository root with `--no-publish` to keep the report local. Otherwise Claude Code may publish the report to claude.ai. For a repeatability check, use three runs and two parallel jobs.
 
-```bash
-claude plugin eval . --no-publish --runs 3 -j 2
-```
-
-Without `--no-publish`, the report is published to claude.ai when your account supports it. `evals/mocks/usertold/_tools.json` is a saved `tools/list` response; refresh it whenever the server's tool titles, descriptions, or schemas change.
+Refresh the tool definitions in `evals/mocks/usertold/_tools.json` when the server’s tool titles, descriptions, or schemas change.
 
 ## Support
 
