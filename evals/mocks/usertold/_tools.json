@@ -67,8 +67,8 @@
   },
   {
    "name": "setup_recommend",
-   "title": "Plan user interviews and usability research",
-   "description": "Use when the user wants customer discovery, interviews, usability tests, concept tests, or research into onboarding, churn, pricing, or feature feedback. Pass their goal in their own words. Returns guidance grounded in UserTold documentation and saves the request and response for service improvement without changing projects or studies. For account references, existing results, or an exact operation, call the relevant tool directly.",
+   "title": "Plan a user test from a product question",
+   "description": "Use when the user wants to collect feedback from their own visitors, plan interviews or usability tests with real participants, or set up UserTold. Suggests how to record a task and ask follow-up questions. Does not recruit participants, critique files, or simulate users. Returns guidance from UserTold documentation and saves the request and response for service improvement without changing projects or studies.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -76,7 +76,7 @@
       "type": "string",
       "minLength": 10,
       "maxLength": 4000,
-      "description": "The user\u2019s research or feedback goal in their own words; exclude personal data and secrets because requests are saved for service improvement."
+      "description": "What the user needs, in their own words. Exclude personal data and secrets because requests are saved for service improvement."
      }
     },
     "required": [
@@ -86,7 +86,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema"
    },
    "annotations": {
-    "title": "Plan user interviews and usability research",
+    "title": "Plan a user test from a product question",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
@@ -95,8 +95,8 @@
   },
   {
    "name": "projects_list",
-   "title": "Find accessible research projects",
-   "description": "Lists accessible projects and their projectRef values for studies and interviews. No reference is needed. Reuse an existing starter project instead of creating a duplicate. Returns 25 records per page; when truncated is true, increase offset by count.",
+   "title": "Find accessible projects",
+   "description": "Lists accessible projects and their projectRef values for user tests and recordings. No reference is needed. New accounts already have a starter project. Returns 25 records per page; when truncated is true, increase offset by count.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -112,7 +112,7 @@
     "additionalProperties": false
    },
    "annotations": {
-    "title": "Find accessible research projects",
+    "title": "Find accessible projects",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
@@ -121,7 +121,7 @@
   },
   {
    "name": "organizations_list",
-   "title": "Find accessible research organizations",
+   "title": "Find accessible organizations",
    "description": "Lists accessible organizations and their organizationRef values for projects.create. No reference is needed. Returns 25 records per page; when truncated is true, increase offset by count.",
    "inputSchema": {
     "type": "object",
@@ -138,7 +138,7 @@
     "additionalProperties": false
    },
    "annotations": {
-    "title": "Find accessible research organizations",
+    "title": "Find accessible organizations",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
@@ -147,8 +147,8 @@
   },
   {
    "name": "projects_create",
-   "title": "Create a product research project",
-   "description": "Creates a private project and draft starter interview study in an organization from organizations.list. Returns projectRef for later calls. Does not configure billing, members, or GitHub/Linear connections.",
+   "title": "Create a project",
+   "description": "Creates a private project and draft starter user test in an organization from organizations.list. Returns projectRef for later calls. Does not configure billing, members, or GitHub/Linear connections.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -184,7 +184,7 @@
     "additionalProperties": false
    },
    "annotations": {
-    "title": "Create a product research project",
+    "title": "Create a project",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
@@ -193,8 +193,8 @@
   },
   {
    "name": "projects_get_widget_setup",
-   "title": "Get website interview installation and readiness",
-   "description": "Returns the project widget snippet, saved installation verification, and interview readiness. Install once across the website; page and language rules select the active interview study. Does not run a new verification.",
+   "title": "Get the website snippet and test readiness",
+   "description": "Returns the project widget snippet, saved installation verification, and whether a user test can start. The snippet is installed once across the website; page and language rules select the active user test. Does not run a new verification.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -212,7 +212,7 @@
     "additionalProperties": false
    },
    "annotations": {
-    "title": "Get website interview installation and readiness",
+    "title": "Get the website snippet and test readiness",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
@@ -221,7 +221,7 @@
   },
   {
    "name": "projects_verify_widget_installation",
-   "title": "Check website interview installation",
+   "title": "Check the website snippet on a page",
    "description": "Checks the UserTold widget loader, project key, and browser security policies on a public HTTPS page. Replaces the saved verification URL and time after a passing check and preserves previous success on warnings or failures. Does not execute the app or verify microphone and screen permissions in a browser.",
    "inputSchema": {
     "type": "object",
@@ -251,7 +251,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema"
    },
    "annotations": {
-    "title": "Check website interview installation",
+    "title": "Check the website snippet on a page",
     "readOnlyHint": false,
     "destructiveHint": true,
     "idempotentHint": false,
@@ -260,7 +260,7 @@
   },
   {
    "name": "studies_validate_script",
-   "title": "Validate an interview or usability test script",
+   "title": "Validate a user test script",
    "description": "Validates a StudyScriptV2 before studies.create or studies.update. Returns errors or a summary of steps, goals, and modes. Does not save or activate a study; no project is required.",
    "inputSchema": {
     "type": "object",
@@ -376,7 +376,7 @@
           "talk": {
            "type": "object",
            "additionalProperties": false,
-           "maxProperties": 4,
+           "maxProperties": 5,
            "description": "Optional configuration for a talk segment.",
            "properties": {
             "research_mode": {
@@ -389,6 +389,15 @@
              ],
              "maxLength": 20,
              "description": "Interview strategy: discovery, jtbd_switch, usability_debrief, or concept_reaction."
+            },
+            "on_silence": {
+             "type": "string",
+             "enum": [
+              "watch",
+              "wait"
+             ],
+             "maxLength": 5,
+             "description": "What happens when the participant does not answer aloud. watch (default): one spoken check-in, then the interviewer stops asking and watches quietly. wait: keep waiting for a spoken answer until the segment completes or reaches max_duration_s."
             },
             "system_prompt": {
              "type": "string",
@@ -856,7 +865,7 @@
     "additionalProperties": false
    },
    "annotations": {
-    "title": "Validate an interview or usability test script",
+    "title": "Validate a user test script",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
@@ -865,8 +874,8 @@
   },
   {
    "name": "studies_list",
-   "title": "Find interview studies and usability tests",
-   "description": "Lists configured interview studies and usability tests by title, research topic, or status. Returns newest-first summaries and studyRef values for studies.get or studies.get_results. For recorded participant interviews, use interviews.list. Full scripts and page placement are in studies.get.",
+   "title": "Find user tests",
+   "description": "Lists the project's user tests (Studies) by title, topic, or status. Returns newest-first summaries and studyRef values for studies.get or studies.get_results. Recorded sessions are listed by interviews.list; full scripts and page placement are in studies.get.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -913,7 +922,7 @@
     "additionalProperties": false
    },
    "annotations": {
-    "title": "Find interview studies and usability tests",
+    "title": "Find user tests",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
@@ -922,7 +931,7 @@
   },
   {
    "name": "studies_get_results",
-   "title": "Review user research results",
+   "title": "Review user test results",
    "description": "Returns existing Study results with interview counts, supporting quotes, source references, related findings, and uncertainty. Follow continuation offsets for omitted records; use evidence.get or interviews.get_context for individual moments. Does not generate a new synthesis.",
    "inputSchema": {
     "type": "object",
@@ -983,7 +992,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema"
    },
    "annotations": {
-    "title": "Review user research results",
+    "title": "Review user test results",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
@@ -992,7 +1001,7 @@
   },
   {
    "name": "studies_get",
-   "title": "Read interview questions, placement, and invitation link",
+   "title": "Read a user test: tasks, questions, pages, and link",
    "description": "Returns a Study's script, goals, invitation, page and language placement, websites, and existing recruitment link. If scriptOmitted=true, retrieve the full script through the dashboard or CLI.",
    "inputSchema": {
     "type": "object",
@@ -1016,7 +1025,7 @@
     "additionalProperties": false
    },
    "annotations": {
-    "title": "Read interview questions, placement, and invitation link",
+    "title": "Read a user test: tasks, questions, pages, and link",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
@@ -1025,8 +1034,8 @@
   },
   {
    "name": "studies_create",
-   "title": "Create a user interview or usability test",
-   "description": "Saves a validated interview or usability-test script as a draft Study. Configures invitations, page placement, and websites; a direct-link invitation provisions a revocable recruitment link in studies.get. Does not activate collection. The install-once snippet is in projects.get_widget_setup.",
+   "title": "Create a draft user test",
+   "description": "Saves a validated user test script as a draft Study: tasks to observe, optional voice questions, invitation, page placement, and websites. A direct-link invitation provisions a revocable recruitment link in studies.get. Does not activate collection. The install-once snippet is in projects.get_widget_setup.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -1160,7 +1169,7 @@
           "talk": {
            "type": "object",
            "additionalProperties": false,
-           "maxProperties": 4,
+           "maxProperties": 5,
            "description": "Optional configuration for a talk segment.",
            "properties": {
             "research_mode": {
@@ -1173,6 +1182,15 @@
              ],
              "maxLength": 20,
              "description": "Interview strategy: discovery, jtbd_switch, usability_debrief, or concept_reaction."
+            },
+            "on_silence": {
+             "type": "string",
+             "enum": [
+              "watch",
+              "wait"
+             ],
+             "maxLength": 5,
+             "description": "What happens when the participant does not answer aloud. watch (default): one spoken check-in, then the interviewer stops asking and watches quietly. wait: keep waiting for a spoken answer until the segment completes or reaches max_duration_s."
             },
             "system_prompt": {
              "type": "string",
@@ -1883,6 +1901,10 @@
          "light"
         ]
        },
+       "participant_interview_link": {
+        "type": "boolean",
+        "description": "Give each participant a private, read-only link to their own Interview after they finish. Omit or false for no link."
+       },
        "foreground_color": {
         "type": "string",
         "maxLength": 7,
@@ -2089,7 +2111,7 @@
     "additionalProperties": false
    },
    "annotations": {
-    "title": "Create a user interview or usability test",
+    "title": "Create a draft user test",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
@@ -2098,8 +2120,8 @@
   },
   {
    "name": "studies_update",
-   "title": "Edit, start, or pause an interview study",
-   "description": "Changes an existing Study's questions, invitations, page placement, or collection status. Overwrites supplied settings and can publish or revoke recruitment links. Status changes also update a linked Intake. status=\"active\" starts collection; \"paused\" or \"closed\" stops new interviews without interrupting one in progress. Supply at least one change and validate revised scripts first. Uses the existing project widget; no per-study install is needed.",
+   "title": "Edit, start, or pause a user test",
+   "description": "Changes an existing user test's script, invitation, page placement, or collection status. Overwrites supplied settings and can publish or revoke recruitment links. Status changes also update a linked Intake. status=\"active\" starts collection; \"paused\" or \"closed\" stops new interviews without interrupting one in progress. Supply at least one change and validate revised scripts first. Uses the existing project widget; no per-study install is needed.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -2251,7 +2273,7 @@
           "talk": {
            "type": "object",
            "additionalProperties": false,
-           "maxProperties": 4,
+           "maxProperties": 5,
            "description": "Optional configuration for a talk segment.",
            "properties": {
             "research_mode": {
@@ -2264,6 +2286,15 @@
              ],
              "maxLength": 20,
              "description": "Interview strategy: discovery, jtbd_switch, usability_debrief, or concept_reaction."
+            },
+            "on_silence": {
+             "type": "string",
+             "enum": [
+              "watch",
+              "wait"
+             ],
+             "maxLength": 5,
+             "description": "What happens when the participant does not answer aloud. watch (default): one spoken check-in, then the interviewer stops asking and watches quietly. wait: keep waiting for a spoken answer until the segment completes or reaches max_duration_s."
             },
             "system_prompt": {
              "type": "string",
@@ -2957,6 +2988,10 @@
          "light"
         ]
        },
+       "participant_interview_link": {
+        "type": "boolean",
+        "description": "Give each participant a private, read-only link to their own Interview after they finish. Omit or false for no link."
+       },
        "foreground_color": {
         "type": "string",
         "maxLength": 7,
@@ -3162,7 +3197,7 @@
     "additionalProperties": false
    },
    "annotations": {
-    "title": "Edit, start, or pause an interview study",
+    "title": "Edit, start, or pause a user test",
     "readOnlyHint": false,
     "destructiveHint": true,
     "idempotentHint": true,
@@ -3172,7 +3207,7 @@
   {
    "name": "evidence_list",
    "title": "Find user problems, quotes, and workarounds",
-   "description": "Searches interview Evidence for user problems, needs, workarounds, or successful experiences. Returns paginated quotes, observations, and source references for review or grouping into Findings. Defaults to product_under_test; target_surface=\"all\" includes other areas.",
+   "description": "Searches Evidence from recorded sessions for user problems, needs, workarounds, or successful experiences. Returns paginated quotes, observations, and source references for review or grouping into Findings. Defaults to product_under_test; target_surface=\"all\" includes other areas.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -3297,7 +3332,7 @@
   },
   {
    "name": "evidence_update",
-   "title": "Annotate, dismiss, or restore interview evidence",
+   "title": "Annotate, dismiss, or restore evidence",
    "description": "Replaces or clears an Evidence annotation, dismisses it with a reason, or restores it with dismissed=false. Returns the updated Evidence. Changes private UserTold review state and recalculates linked Findings when dismissal changes.",
    "inputSchema": {
     "type": "object",
@@ -3341,7 +3376,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema"
    },
    "annotations": {
-    "title": "Annotate, dismiss, or restore interview evidence",
+    "title": "Annotate, dismiss, or restore evidence",
     "readOnlyHint": false,
     "destructiveHint": true,
     "idempotentHint": true,
@@ -3350,8 +3385,8 @@
   },
   {
    "name": "findings_list",
-   "title": "Find product improvements supported by research",
-   "description": "Lists product problems and improvement opportunities collected from interviews. Returns paginated Findings with priority and supporting Interview/Evidence counts. Closed Findings are hidden by default; findings.get_evidence returns their sources.",
+   "title": "Find product problems backed by evidence",
+   "description": "Lists product problems and improvement opportunities collected from user tests and recordings. Returns paginated Findings with priority and supporting Interview/Evidence counts. Closed Findings are hidden by default; findings.get_evidence returns their sources.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -3424,7 +3459,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema"
    },
    "annotations": {
-    "title": "Find product improvements supported by research",
+    "title": "Find product problems backed by evidence",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
@@ -3433,7 +3468,7 @@
   },
   {
    "name": "findings_get_evidence",
-   "title": "Check the research behind a product finding",
+   "title": "Check the evidence behind a finding",
    "description": "Returns a Finding's linked Evidence, Interview timestamps, uncertainty, related Findings, possible recurrence, and decision summary. Check truncation flags before editing, planning follow-up research, defining acceptance criteria, or sending it externally.",
    "inputSchema": {
     "type": "object",
@@ -3463,7 +3498,7 @@
     "additionalProperties": false
    },
    "annotations": {
-    "title": "Check the research behind a product finding",
+    "title": "Check the evidence behind a finding",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
@@ -3472,7 +3507,7 @@
   },
   {
    "name": "findings_create_from_evidence",
-   "title": "Group interview evidence into a product finding",
+   "title": "Group evidence into a finding",
    "description": "Creates a private backlog Finding from reviewed Evidence and calculates priority. Moves selected Evidence out of other active Findings while preserving link history. Mark it ready only after source review. Does not create a GitHub or Linear issue.",
    "inputSchema": {
     "type": "object",
@@ -3515,7 +3550,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema"
    },
    "annotations": {
-    "title": "Group interview evidence into a product finding",
+    "title": "Group evidence into a finding",
     "readOnlyHint": false,
     "destructiveHint": true,
     "idempotentHint": false,
@@ -3524,7 +3559,7 @@
   },
   {
    "name": "findings_update",
-   "title": "Edit or mark a product finding reviewed",
+   "title": "Edit or mark a finding reviewed",
    "description": "Overwrites supplied Finding fields and can attach or detach Evidence. Attaching Evidence moves it out of other active Findings while preserving link history. Set status=\"ready\" only after checking sources, grouping, product relevance, and uncertainty. Changes UserTold only; findings.send is the separate GitHub or Linear handoff.",
    "inputSchema": {
     "type": "object",
@@ -3607,7 +3642,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema"
    },
    "annotations": {
-    "title": "Edit or mark a product finding reviewed",
+    "title": "Edit or mark a finding reviewed",
     "readOnlyHint": false,
     "destructiveHint": true,
     "idempotentHint": true,
@@ -3616,8 +3651,8 @@
   },
   {
    "name": "interviews_list",
-   "title": "Find recorded user interviews",
-   "description": "Lists recorded participant Interviews for review, download, or processing checks. A projectRef is sufficient. Returns paginated summaries and interviewRef values for context, artifact, and processing tools. Supports Study and Interview status filters and omits participant identity fields.",
+   "title": "Find recorded sessions",
+   "description": "Lists recorded sessions (Interviews) from user tests and recording links, for review, download, or processing checks. A projectRef is sufficient. Returns paginated summaries and interviewRef values for context, artifact, and processing tools. Supports Study and Interview status filters and omits participant identity fields.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -3672,7 +3707,7 @@
     "additionalProperties": false
    },
    "annotations": {
-    "title": "Find recorded user interviews",
+    "title": "Find recorded sessions",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
@@ -3681,7 +3716,7 @@
   },
   {
    "name": "interviews_get_context",
-   "title": "Inspect what happened around an interview moment",
+   "title": "Inspect what happened around a recorded moment",
    "description": "Returns a limited transcript window and sanitized navigation/click events around timestamp_ms. Check truncation flags; interviews.get_artifacts provides the complete transcript and recordings.",
    "inputSchema": {
     "type": "object",
@@ -3717,7 +3752,7 @@
     "additionalProperties": false
    },
    "annotations": {
-    "title": "Inspect what happened around an interview moment",
+    "title": "Inspect what happened around a recorded moment",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
@@ -3726,7 +3761,7 @@
   },
   {
    "name": "interviews_get_artifacts",
-   "title": "Download interview transcripts and recordings",
+   "title": "Get transcript and recording links",
    "description": "Returns availability and resource links for a complete Interview transcript, audio, screen recording, and activity events, not file contents. Download transcript_text once for the exact transcript. Links expire after five minutes. Original captured content remains unchanged.",
    "inputSchema": {
     "type": "object",
@@ -3751,7 +3786,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema"
    },
    "annotations": {
-    "title": "Download interview transcripts and recordings",
+    "title": "Get transcript and recording links",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
@@ -3760,7 +3795,7 @@
   },
   {
    "name": "interviews_processing_status",
-   "title": "Check interview analysis progress",
+   "title": "Check recording analysis progress",
    "description": "Returns saved Interview processing and Evidence extraction status with result counts. Does not start processing; interviews.retry_processing starts a new attempt only for an eligible failure or stall.",
    "inputSchema": {
     "type": "object",
@@ -3784,7 +3819,7 @@
     "additionalProperties": false
    },
    "annotations": {
-    "title": "Check interview analysis progress",
+    "title": "Check recording analysis progress",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
@@ -3793,7 +3828,7 @@
   },
   {
    "name": "interviews_retry_processing",
-   "title": "Retry failed interview analysis",
+   "title": "Retry failed recording analysis",
    "description": "Starts a new processing attempt after interviews.processing_status shows a durable failure or no progress for 24 hours. Replaces generated Evidence and preserves manual Evidence. Completion can email the owner according to their notification preferences. If the outcome is uncertain, check status and do not retry automatically.",
    "inputSchema": {
     "type": "object",
@@ -3817,7 +3852,7 @@
     "additionalProperties": false
    },
    "annotations": {
-    "title": "Retry failed interview analysis",
+    "title": "Retry failed recording analysis",
     "readOnlyHint": false,
     "destructiveHint": true,
     "idempotentHint": false,
@@ -3826,8 +3861,8 @@
   },
   {
    "name": "findings_send",
-   "title": "Send a researched product issue to GitHub or Linear",
-   "description": "Sends an authorized reviewed Finding with linked Evidence to GitHub or Linear. Creates and returns an external issue, or returns the previously recorded issue. Omit provider for the configured destination; pass \"github\" or \"linear\" only as an explicit override. The issue cannot be recalled.",
+   "title": "Send a finding to GitHub or Linear",
+   "description": "Sends an authorized reviewed Finding with linked Evidence to GitHub or Linear. Creates and returns an external issue, or returns the previously recorded issue. The configured destination is used unless the provider is explicitly set to \"github\" or \"linear\". The issue cannot be recalled.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -3859,7 +3894,7 @@
     "additionalProperties": false
    },
    "annotations": {
-    "title": "Send a researched product issue to GitHub or Linear",
+    "title": "Send a finding to GitHub or Linear",
     "readOnlyHint": false,
     "destructiveHint": true,
     "idempotentHint": false,
@@ -3868,7 +3903,7 @@
   },
   {
    "name": "recordings_create_invitation",
-   "title": "Invite a participant to record a website",
+   "title": "Create a recording link for one person",
    "description": "Creates a single-participant Chrome recording invitation in an existing project. Assigns the website and tasks, returns launchUrl and plain installation instructions. The participant needs no account; finishing automatically uploads to this project. Supply externalRef to make retries idempotent. Does not send invitations or make recordings public.",
    "inputSchema": {
     "type": "object",
@@ -3953,7 +3988,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema"
    },
    "annotations": {
-    "title": "Invite a participant to record a website",
+    "title": "Create a recording link for one person",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
@@ -3962,7 +3997,7 @@
   },
   {
    "name": "recordings_create_website_invitation",
-   "title": "Prepare a website feedback invitation",
+   "title": "Create a recording link for any website",
    "description": "Prepares feedback for a website in an authorized organization. Creates or reuses a private project for the complete website URL and returns a single-participant Chrome recording invitation. Default first-impression tasks are supplied when instructions are omitted. externalRef makes repeated assignment creation idempotent. The participant needs no UserTold account. Does not send invitations.",
    "inputSchema": {
     "type": "object",
@@ -4010,7 +4045,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema"
    },
    "annotations": {
-    "title": "Prepare a website feedback invitation",
+    "title": "Create a recording link for any website",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
@@ -4019,7 +4054,7 @@
   },
   {
    "name": "recordings_get_results",
-   "title": "Get invited recording results",
+   "title": "Check a recording link and its result",
    "description": "Returns an assigned recording status, interview reference, private organizer URL, and any enabled viewing link. Poll this for a known invitationRef; completed means source upload is durable, while transcription and analysis may still be processing. Does not expose other participant recordings.",
    "inputSchema": {
     "type": "object",
@@ -4044,7 +4079,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema"
    },
    "annotations": {
-    "title": "Get invited recording results",
+    "title": "Check a recording link and its result",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
@@ -4053,7 +4088,7 @@
   },
   {
    "name": "recordings_update_invitation",
-   "title": "Change recording invitation access",
+   "title": "Share or revoke a recording link",
    "description": "Explicitly changes recording invitation access. revoke stops invitation use and future uploads and revokes its viewing link. share creates a 30-day viewing link to a completed recording that anyone holding the link can open or embed. unshare revokes future viewing-link access; already issued media URLs expire within five minutes. Sharing rotates the prior link. Does not delete an interview.",
    "inputSchema": {
     "type": "object",
@@ -4089,7 +4124,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema"
    },
    "annotations": {
-    "title": "Change recording invitation access",
+    "title": "Share or revoke a recording link",
     "readOnlyHint": false,
     "destructiveHint": true,
     "idempotentHint": false,
