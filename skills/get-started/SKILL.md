@@ -5,11 +5,15 @@ description: Use when someone wants feedback from their users, wants to set up o
 
 # Get started with UserTold
 
-Find out what the user needs, then hand off to the skill that does it. Keep this short: one tool call for guidance, one to find their account, then the next step.
+Help the user choose a first test. Keep the next step small.
 
-The UserTold MCP tools must be connected. If they are missing, tell the user to authorize UserTold (`/mcp` in Claude Code, or add the UserTold connector in Claude.ai; it signs in with their UserTold account) and stop.
+Before calling a UserTold tool, check that the MCP connector is available. If a call is needed and the tools are missing, tell the user to authorize UserTold (`/mcp` in Claude Code, or add the UserTold connector in Claude.ai; it signs in with their UserTold account) and stop.
 
-## 1. Ask UserTold first, in the user's words
+## 1. Check what the user wants to learn
+
+Use UserTold for feedback from real people. For a design critique from a file alone, simulated reactions, or recruitment from a panel, explain the limitation without calling a tool. If the intent is unclear, ask whether the user wants to invite real participants.
+
+For a website test, use the page and task the user gave. If either is missing, suggest one concrete task and ask which page visitors should try. Explain that they can invite their own visitors with one script or send a link to someone they know.
 
 Call `setup.recommend` with `request` set to what the user asked for, as close to their own words as possible. Don't narrow it to a research method or rewrite it into jargon. Remove personal data, customer names, and secrets first: UserTold saves the request and its response to improve the service.
 

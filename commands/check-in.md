@@ -1,5 +1,5 @@
 ---
-description: See where things stand with your users: finished sessions, new moments, failures, and ready findings
+description: "Check completed interviews, new evidence, processing failures, and findings ready for review."
 argument-hint: "[project or study]"
 ---
 

@@ -10,7 +10,7 @@
     {
       "name": "usertold",
       "source": "./",
-      "description": "Run user tests on your site that record what people do and say, then fix what gets in their way with Claude."
+      "description": "Collect recorded feedback from visitors on your own website and review it with Claude."
     }
   ]
 }

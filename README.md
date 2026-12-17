@@ -1,10 +1,10 @@
 # UserTold for Claude
 
-See what users do on your site and hear what they say, then fix what gets in their way with Claude.
+Find out why visitors get stuck on your website. Add one script, choose a page and invite your own visitors to try a task. They decide whether to take part. UserTold does not recruit participants.
 
-[UserTold](https://usertold.ai) runs a short user test on your website. It records the page, and the screen and microphone where the participant allows, so what people did and what they said stay together. A voice conversation before or after the task is optional. Each moment links back to its recording.
+For example, ask Claude to draft a test for your signup page. Review the invitation and task, then decide when to show it. With permission, [UserTold](https://usertold.ai) records visitors’ actions and voice. Visitors can share their screen on supported desktop browsers. An optional voice interview can ask what they expected to happen.
 
-This plugin connects Claude to your UserTold account. It teaches Claude to plan a test, put it live, read what came back, and turn it into changes you and your agents can make, keeping what people said, what they did, and what Claude infers apart.
+Review each quote alongside the recorded moment. Claude can help you turn recurring problems into fixes for your site.
 
 ## What's inside
 
@@ -22,11 +22,11 @@ This plugin connects Claude to your UserTold account. It teaches Claude to plan 
 ## Getting started
 
 1. Install the plugin.
-   - In Claude Code: `/plugin install usertold --marketplace usertold/claude-plugin` (Claude Code 2.1.275 or later). On older versions, run `/plugin marketplace add usertold/claude-plugin`, then `/plugin install usertold@usertold`.
+   - In Claude Code, add the marketplace with `/plugin marketplace add usertold/claude-plugin`, then choose UserTold from the plugin menu.
    - On claude.ai and in Cowork: once the plugin is listed in the Claude directory, add it from **Customize > Plugins**.
 2. Connect the UserTold connector when prompted and sign in. Sign up at [usertold.ai](https://usertold.ai/login) if you don't have an account.
-3. Ask about your users, for example:
-   - "Why do trial users stop before creating their first report? Set up a user test to find out."
+3. Start with one page and one question.
+   - "On /signup, invite new visitors to create an account and ask what confused them. Show me the invitation and installation steps before anything goes live."
    - "Put the onboarding test live on app.example.com."
    - "Get a recording of a customer trying our pricing page."
    - "What did people run into in last week's checkout tests? What should we fix first?"
@@ -39,8 +39,8 @@ In Claude Code you can repeat the check-in while you work, for example `/loop 2h
 This plugin contains skills and a command (plain-text instructions), a reference to the UserTold MCP server, a marketplace file, an icon, and eval fixtures with mock data. It runs no code on your machine and bundles no packages.
 
 - **Connector traffic.** All tool calls go to UserTold at `https://mcp.usertold.ai/mcp`, under your UserTold account and its permissions. They read and change the projects, studies, interviews, recordings, evidence, and findings in your UserTold workspace.
-- **Setup guidance.** When Claude asks UserTold for setup guidance (`setup.recommend`), UserTold saves that request and its response to improve the service. Leave personal data and secrets out of what you ask for.
-- **Your website.** `launch-study` may edit your codebase to add the UserTold `<script>` tag (a public project key). To check the install, it asks UserTold to fetch one public page of your site (`projects.verify_widget_installation`); the plugin itself makes no requests. The widget it installs runs in your visitors' browsers. It connects to usertold.ai. When the participant turns on the mic (think-aloud or the optional voice conversation), their browser streams the audio directly to OpenAI's realtime API for transcription and, in a voice conversation, for spoken replies. Both are named in the UserTold [Privacy Policy](https://usertold.ai/privacy). The plugin itself sends nothing there.
+- **Setup guidance.** When Claude asks UserTold for setup guidance (`setup.recommend`), UserTold keeps the question and answer for six months to improve setup guidance. Leave personal data and secrets out of what you ask for.
+- **Your website.** `launch-study` may edit your codebase to add the UserTold widget with your public project key. To check the install, it asks UserTold to fetch one public page of your site (`projects.verify_widget_installation`); the plugin itself makes no requests. The widget it installs runs in your visitors' browsers. It connects to usertold.ai. When the participant turns on the mic (think-aloud or the optional voice conversation), their browser streams the audio directly to OpenAI's realtime API for transcription and, in a voice conversation, for spoken replies. Both are named in the UserTold [Privacy Policy](https://usertold.ai/privacy). The plugin itself sends nothing there.
 - **Recording links.** `record-a-session` creates a link; it never sends it to anyone. The participant installs the UserTold Chrome extension and needs no UserTold account. A recording is shared only when you explicitly ask for a viewing link, and anyone holding that link can watch it for 30 days unless you revoke it.
 - **Your code.** `fix-from-findings` reads and edits files in your repository only through Claude's normal file tools and approvals. It sends no code to UserTold.
 - **Templates.** `plan-study` may read public guide pages on usertold.ai for script templates. Nothing about your project is sent in those requests.
