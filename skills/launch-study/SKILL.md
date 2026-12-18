@@ -22,7 +22,7 @@ Find the project with `projects.list`. For installation alone follow step 3 and 
 | Situation | Path |
 |-|-|
 | The participants use the user's website or web app | **Widget**: install once and the invitation appears on matching pages |
-| The participants can be emailed or messaged a link | **Direct link**: set `invitation.presentation_mode: "direct_link"` with `panel.headline` and `panel.cta`, and put the site's origin in `allowedOrigins`: the link is built from the first entry. This is the one case that needs an origin. `studies.get` then returns `recruitmentUrl`. It works only while the Study is active, and switching the mode revokes it |
+| The participants can be emailed or messaged a link | **Direct link**: set the invitation’s `presentation_mode` to `direct_link`, supply a headline and call to action in the panel, and put the site's origin in `allowedOrigins`: the link is built from the first entry. This is the one case that needs an origin. `studies.get` then returns `recruitmentUrl`. It works only while the Study is active, and switching the mode revokes it |
 | One specific person should record a session on any website | **Recording link**: use the `record-a-session` skill. It needs no widget install and no Study |
 
 ## 3. Install only when requested
@@ -35,14 +35,14 @@ Use `projects.verify_widget_installation` only for an authorized, deployed publi
 
 ## 5. Place the invitation
 
-- **Pages**: `visibility.rules` include or exclude pathnames. `subtree` covers descendants, and exclusions win. `null` means every page.
-- **Invitation**: `passive` shows a small launcher. `contextual` opens a panel with a headline and call to action. `direct_link` is for shared links. `contextual` and `direct_link` need `panel.headline` and `panel.cta`. Keep the built-in launcher if no customization is requested. Every custom invitation also needs `launcher.label` and `launcher.icon`, `brand_color.light` (hex), and `placement.desktop`/`placement.mobile`; ask for the user's brand color. Write invitation copy in the user's voice, short and specific about time and purpose.
+- **Pages**: The rules under `visibility` include or exclude pathnames. `subtree` covers descendants, and exclusions win. `null` means every page.
+- **Invitation**: `passive` shows a small launcher. `contextual` opens a panel with a headline and call to action. `direct_link` is for shared links. `contextual` and `direct_link` need a `panel` with `headline` and `cta`. Keep the built-in launcher if no customization is requested. For a custom invitation include both `label` and `icon` under `launcher`, the user’s approved hex color in the `light` field of `brand_color`, and both `desktop` and `mobile` under `placement`. Write invitation copy in the user's voice, short and specific about time and purpose.
 
 Show the user the planned placement and copy. Save only approved changes with `studies.update`. Omit the script and all unchanged fields.
 
 ## 6. Publish, only on explicit approval
 
-Call `projects.get_widget_setup` and check `setup.can_start_interviews`. If `start_blocker` is set (for example `insufficient_credits`), say so and point to the UserTold dashboard; publishing won't produce sessions until it's cleared.
+Call `projects.get_widget_setup` and check `can_start_interviews` under `setup`. If `start_blocker` is set (for example `insufficient_credits`), say so and point to the UserTold dashboard; publishing won't produce sessions until it's cleared.
 
 Summarize what will happen: which pages, what the invitation says, and that sessions are billed by recorded time to their UserTold balance under current pricing once they finish processing. Then ask. Only after a clear yes, call `studies.update` with `status: "active"`.
 
