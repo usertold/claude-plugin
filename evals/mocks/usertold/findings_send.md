@@ -1,1 +1,0 @@
-{"findingRef":"{{input.findingRef}}","provider":"linear","issueNumber":"ACME-412","issueUrl":"https://linear.app/acme/issue/ACME-412","status":"Triage","pushed":true,"alreadyPushed":false,"placement":"Triage","deliveryState":"awaiting_product_triage"}
