@@ -28,7 +28,7 @@ Always set `externalRef` to a stable value you choose for this person and page, 
 
 ## 3. Hand over the link
 
-UserTold never sends the link. Give the user the `launchUrl` and the plain installation instructions from the result, and tell them:
+UserTold never sends the link. Check the returned expiration and revocation state first. If the link is expired or revoked, warn the user, stop and do not recommend sending it or automatically create a replacement. For a valid invitation give the user the `launchUrl` and the plain installation instructions from the result, and tell them:
 
 - The participant needs desktop Chrome and installs the UserTold recording extension. They don't need a UserTold account.
 - When they finish, the recording uploads to the user's project on its own.
