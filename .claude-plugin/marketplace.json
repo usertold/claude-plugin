@@ -10,7 +10,7 @@
     {
       "name": "usertold",
       "source": "./",
-      "description": "Collect recorded feedback from visitors on your own website and review it with Claude."
+      "description": "Record website interviews with consent. Give visitors one task, then retrieve the screen recording, audio and transcript for your agent."
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
   "name": "usertold",
   "displayName": "UserTold",
-  "version": "1.3.2",
-  "description": "Invite visitors on your website to try a task and give feedback. Record what they do and say with their consent, then review the moments they got stuck with Claude.",
+  "version": "2.0.0",
+  "description": "Record website interviews with consent. Give visitors one task, then retrieve the screen recording, audio and transcript for your agent.",
   "author": {
     "name": "UserTold",
     "email": "support@usertold.ai",
@@ -11,7 +11,11 @@
   "homepage": "https://usertold.ai",
   "repository": "https://github.com/usertold/claude-plugin",
   "license": "MIT",
-  "keywords": ["user-testing", "usability-testing", "user-feedback", "session-recording", "product-feedback"],
+  "keywords": [
+    "website-interviews",
+    "screen-recording",
+    "user-testing"
+  ],
   "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://usertold.ai/docs/mcp",
   "supportUrl": "https://usertold.ai/support",

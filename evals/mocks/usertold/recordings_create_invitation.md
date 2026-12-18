@@ -1,1 +1,15 @@
-{"invitation":{"id":"inv_3m8d","projectRef":"{{input.projectRef}}","externalRef":"{{input.externalRef}}","launchUrl":"https://usertold.ai/r/inv_3m8d","instructions":"Open the link in desktop Chrome, install the UserTold recording extension when asked, then follow the tasks. No account is needed. The recording uploads when you press Finish.","expiresAt":"2026-11-19T12:00:00Z","revoked":false,"status":"invited","interviewRef":null,"interviewUrl":null,"viewUrl":null}}
+{
+  "invitation": {
+    "id": "inv_3m8d",
+    "projectRef": "{{input.projectRef}}",
+    "externalRef": null,
+    "launchUrl": "https://example.com/recorder#invite=inv_3m8d",
+    "instructions": "Open in Chrome to record one task.",
+    "expiresAt": "2027-01-15T12:00:00Z",
+    "revoked": false,
+    "status": "invited",
+    "interviewRef": null,
+    "interviewUrl": null,
+    "viewUrl": null
+  }
+}
