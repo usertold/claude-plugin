@@ -7,7 +7,7 @@ description: Use when someone wants feedback from their users, wants to set up o
 
 Help the user choose a first test. Keep the next step small.
 
-Before calling a UserTold tool, check that the MCP connector is available. If a call is needed and the tools are missing, tell the user to authorize UserTold (`/mcp` in Claude Code, or add the UserTold connector in Claude.ai; it signs in with their UserTold account) and stop.
+An interview preview needs no connection. If a requested action needs unavailable tools, ask the user to connect UserTold in Claude and stop.
 
 ## 1. Check what the user wants to learn
 
