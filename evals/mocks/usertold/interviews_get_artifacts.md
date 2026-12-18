@@ -1,0 +1,1 @@
+{"interviewRef": "{{input.interviewRef}}", "artifacts": []}
