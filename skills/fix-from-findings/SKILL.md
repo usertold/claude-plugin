@@ -49,7 +49,7 @@ Edit files only through the host's normal approval. When writing a commit messag
 Each of these needs the user's explicit yes:
 
 - `findings.update` with `status: "in_progress"` when work starts, or `"done"` once the change ships. This changes only their UserTold workspace.
-- `findings.send` creates a GitHub or Linear issue that **cannot be recalled**. Use it only if the user asks for an issue, name where it will go, and call it once.
+- `findings.send` sends one approved, ready finding and its evidence to GitHub or Linear. Use it once, only when the user explicitly requests delivery of that finding. Use the configured tracker unless the user names another. Report the returned provider, issue number and link. Distinguish a newly delivered issue from an existing one using `alreadyPushed`. Delivery cannot be recalled. Do not suggest closing or deleting a ticket as a way to undo disclosure.
 
 ## 6. Check the fix with users
 
