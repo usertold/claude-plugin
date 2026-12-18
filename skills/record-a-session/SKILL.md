@@ -7,17 +7,17 @@ description: Use when someone wants one specific person to try their site and ge
 
 Make a recording link for one named person, follow it until the recording arrives, and share or revoke it only when asked. Nothing is installed on the user's site.
 
-The UserTold MCP tools must be connected. If they are missing, tell the user to authorize UserTold (`/mcp` in Claude Code, or add the UserTold connector in Claude.ai) and stop.
+If the UserTold tools are unavailable, ask the user to connect UserTold in Claude and stop.
 
 ## 1. Agree on what to ask
 
 You need:
 
-- **Website**: the complete URL where the session starts, e.g. `https://example.com/pricing`.
+- **Website**: the full address of the page where the participant should start.
 - **Tasks**: one to five short tasks in plain words that state the outcome, not the route ("Find a plan that fits a team of five", not "Click Pricing, then Teams"). If the user has none, UserTold supplies first-impression tasks.
 - **Who**: only so you can tell the user what to send. Keep the participant's name and email out of every UserTold call, including `title`, `externalRef`, and the task text; write "the participant" or "you" instead.
 
-If the user already said what the person should try, write the tasks from that and create the link right away; show the tasks with the link, since it can be revoked and nothing is sent. Ask first only when you can't tell what the person should do.
+Create the link when the user asks for one and the task is clear. A request to brainstorm or draft tasks is a preview only. Never send the link to anyone on the user's behalf.
 
 ## 2. Create the link
 
@@ -28,7 +28,7 @@ Always set `externalRef` to a stable value you choose for this person and page, 
 
 ## 3. Hand over the link
 
-UserTold never sends the link. Give the user the `launchUrl` and the plain installation instructions from the result, and tell them:
+UserTold never sends the link. Check the returned expiration and revocation state first. If the link is expired or revoked, warn the user, stop and do not recommend sending it or automatically create a replacement. For a valid invitation give the user the `launchUrl` and the plain installation instructions from the result, and tell them:
 
 - The participant needs desktop Chrome and installs the UserTold recording extension. They don't need a UserTold account.
 - When they finish, the recording uploads to the user's project on its own.

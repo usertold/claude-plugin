@@ -13,14 +13,14 @@ If `studies.create` does not advertise `questions`, older task shortcuts can add
 | Why someone adopted, kept, or left a tool | `talk` built around one decision story | `jtbd_switch` |
 | Whether an idea, mockup, or message is understood | `talk`, interpretation before explanation | `concept_reaction` |
 
-The UserTold templates are good starting points:
+Examples for a requested custom design. Adapt one to the user's goal and show it for approval.
 
-- customer discovery: https://usertold.ai/guides/customer-discovery-interview-questions
-- onboarding or activation: https://usertold.ai/guides/find-where-users-get-stuck
-- churn or switching: https://usertold.ai/guides/learn-why-users-switch
-- pricing page: https://usertold.ai/use-cases/pricing-page-research
-- concept testing: https://usertold.ai/guides/concept-testing-interview-questions
-- feature requests: https://usertold.ai/guides/identify-user-needs
+- Discovery — “Tell me about the last time you tried to solve this.”
+- Onboarding — “Create your first report.” If a debrief was requested, ask what they expected next.
+- Switching — “What happened the day you decided to switch?”
+- Pricing — “Choose a plan for a team of five. Stop before checkout.”
+- Concept testing — “What would you expect to happen here?”
+- Feature requests — “What were you trying to do when you needed that?”
 
 ## Write the script
 

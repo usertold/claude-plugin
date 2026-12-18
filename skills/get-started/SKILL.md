@@ -7,7 +7,7 @@ description: Use when someone wants feedback from their users, wants to set up o
 
 Help the user choose a first test. Keep the next step small.
 
-Before calling a UserTold tool, check that the MCP connector is available. If a call is needed and the tools are missing, tell the user to authorize UserTold (`/mcp` in Claude Code, or add the UserTold connector in Claude.ai; it signs in with their UserTold account) and stop.
+An interview preview needs no connection. If a requested action needs unavailable tools, ask the user to connect UserTold in Claude and stop.
 
 ## 1. Check what the user wants to learn
 
@@ -35,7 +35,7 @@ Say in one or two sentences what will happen next, then continue with that skill
 
 ## Boundaries
 
-- Setup is read-only. Creating projects, saving tests, and turning them on happen in the skills above, each with the user's approval.
+- Setup is read-only. Hand a save request to `plan-study` once. If it already returned a draft, report it and stop. Creating projects, saving tests, and turning them on happen in the skills above, each with the user's approval.
 - If the user asks about something UserTold doesn't do, such as surveys or recruiting strangers, say so plainly and don't call UserTold tools for it.
 
 ## Optional product feedback
