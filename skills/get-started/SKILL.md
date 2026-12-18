@@ -35,7 +35,7 @@ Say in one or two sentences what will happen next, then continue with that skill
 
 ## Boundaries
 
-- Setup is read-only. Creating projects, saving tests, and turning them on happen in the skills above, each with the user's approval.
+- Setup is read-only. Hand a save request to `plan-study` once. If it already returned a draft, report it and stop. Creating projects, saving tests, and turning them on happen in the skills above, each with the user's approval.
 - If the user asks about something UserTold doesn't do, such as surveys or recruiting strangers, say so plainly and don't call UserTold tools for it.
 
 ## Optional product feedback

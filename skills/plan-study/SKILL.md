@@ -19,11 +19,13 @@ A path like `/pricing` is enough to plan. Confirm the full HTTPS URL without cre
 
 ## Save a draft only when requested
 
+One approval covers one draft. Each `studies.create` call can create another copy. Never use creation to verify a save. If this request already returned a study reference, report that draft and stop.
+
 1. Use `projects.list` to find the intended project. For a new project get `organizationRef` from `organizations.list` and confirm creation. If `projects.create` advertises `includeStarterStudy`, pass `false` for a custom first interview.
-2. Check `studies.list` for a matching draft, including a starter. Inspect the intended match with `studies.get`. Ask before replacing it. On an approved edit use `studies.update` with just the changed fields. Preserve scripts, page rules and invitations unless changing them was authorized. After an uncertain write, check the list before retrying.
+2. Check `studies.list` for a matching draft, including a starter. Inspect the intended match with `studies.get`. Ask before replacing it. On an approved edit use `studies.update` with just the changed fields. Preserve scripts, page rules and invitations unless changing them was authorized. If the outcome is uncertain, use read-only lookups to reconcile it and report any uncertainty. Do not retry the write without fresh approval.
 3. If the live schema includes `questions`, call `studies.create` once with `projectRef` and exactly the approved fields. For observation send `task` alone. For a voice interview send `questions` alone (one to five, up to 500 characters each). For both send `task` and `questions`. Omit unused fields. A stated success criterion such as “check whether they can identify a suitable plan” is an explicit `goal`. Include that goal as research context. Never invent a goal or ask it aloud as an extra question. Pass `website` for one page. No `script`, `goals`, `followUpQuestions` or separate validation call is needed. If `questions` is missing from discovery, use the [custom flow fallback](references/custom-flows.md) to preserve the approved steps.
 4. The built-in launcher needs no custom fields. Label suggested invitation copy as a proposal. To save approved custom copy, include a complete `invitation` from the live schema. Never claim proposed copy was applied without verifying it. Share a direct link only when the server returns one and explain whether it is active.
-5. Report the saved draft and page. Confirm that collection is off. Activation needs separate, explicit approval.
+5. A response with `studyRef` and `status: "draft"` confirms success, even when `idempotentMatch` is false. Report the returned reference, title, requested placement and that collection is off. Stop here. If the user asks for verification, read that reference with `studies.get`. A missing entry or mismatched readback never authorizes another create. Activation needs separate, explicit approval.
 
 ## Custom flows
 
