@@ -7,6 +7,6 @@ scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 export GIT_INDEX_FILE="$scratch/index"
 git read-tree --empty
-git ls-tree -rz "$source_commit" -- .claude-plugin/plugin.json .claude-plugin/icon.png .mcp.json LICENSE README.md commands skills > "$scratch/files"
+git ls-tree -rz "$source_commit" -- .claude-plugin/plugin.json .claude-plugin/icon.png .claude-plugin/marketplace.json .mcp.json LICENSE README.md commands skills > "$scratch/files"
 git update-index -z --index-info < "$scratch/files"
 git write-tree

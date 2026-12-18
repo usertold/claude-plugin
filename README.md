@@ -22,7 +22,6 @@ Review each quote alongside the recorded moment. Claude can help you turn recurr
 ## Getting started
 
 1. Add UserTold from the Claude directory.
-
 2. Connect the UserTold connector when prompted and sign in. Sign up at [usertold.ai](https://usertold.ai/login) if you don't have an account.
 3. Choose what to observe or ask.
    - "Have visitors choose a plan for five people on /pricing. Just watch, no questions."
@@ -55,6 +54,10 @@ Participant recordings and transcripts are processed under the UserTold [Privacy
 ## Support
 
 [Documentation](https://usertold.ai/docs/mcp) · [Support](https://usertold.ai/support) · [Report a plugin issue](https://github.com/usertold/claude-plugin/issues)
+
+## Development
+
+The [development branch](https://github.com/usertold/claude-plugin/tree/development) includes mock interview tests and release instructions.
 
 ## License
 

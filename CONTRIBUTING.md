@@ -1,6 +1,6 @@
 # Testing and releasing the Claude plugin
 
-Use the repository root on main for development. It contains the marketplace manifest and the mock interview suite. Install from this repository in Claude Code with `/plugin install usertold --marketplace usertold/claude-plugin`.
+Use the repository root on the development branch for development. It contains the marketplace manifest and the mock interview suite. Install from this repository in Claude Code with `/plugin install usertold --marketplace usertold/claude-plugin`.
 
 ## Verify the exact release files
 
@@ -20,22 +20,8 @@ claude plugin eval "$work/usertold" --no-publish --runs 1 --ablation none
 
 Keep reports local. For a comparison run with the default baseline and three trials, omit the runs and ablation flags. Refresh the mocked tool schemas and answers when the model-visible surface changes. Exercise each new action in an allowed case and in a case where it must stay unused.
 
-## Publish from the directory branch
+## Publish the verified tree to main
 
-The Claude directory tracks the root of `directory`. The branch contains the runtime, license and user documentation. The build script reads committed files via a temporary index and does not change your checkout. Review the diff against the last release and confirm the verified tree matches main before pushing. Use a fast-forward push so a concurrent release is never overwritten.
+The directory follows main. Keep the tests and packaging script on development. The marketplace manifest stays in both branches for direct installs. The release tree is built from committed files via a temporary index and does not change your checkout.
 
-```sh
-git fetch origin main directory
-test "$(scripts/directory-tree.sh origin/main)" = "$tree" &&
-  git diff --stat origin/directory "$tree"
-```
-
-After reviewing and confirming the tree, publish it with the source commit in the release log.
-
-```sh
-test "$(scripts/directory-tree.sh origin/main)" = "$tree" &&
-  release=$(git commit-tree "$tree" -p origin/directory -m "Release plugin from $(git rev-parse origin/main)") &&
-  git push origin "${release}:refs/heads/directory"
-```
-
-Confirm the scanned commit, review result and live version in the Claude directory portal. Local validation covers a subset of its checks.
+Fetch origin/main and origin/development, confirm the verified tree matches the build from origin/development, and review its diff against origin/main. Create a release commit with that exact tree on top of origin/main. Include the development SHA in the commit message. Push to a new release branch and open a PR against main. Verify the merged tree matches the tested one before checking the scanned commit, review result and live version in the Claude directory portal. Local validation covers a subset of its checks.
