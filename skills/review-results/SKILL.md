@@ -63,7 +63,7 @@ Report which findings or evidence changed. Never change status or dismiss eviden
 
 ## 5. Hand off, only when asked
 
-`findings.send` creates a GitHub or Linear issue with the linked Evidence attached, and **it cannot be recalled**. Send only a reviewed Finding, only after the user explicitly says to send that Finding, and say where it will go. Use the project's configured destination unless the user names one.
+`findings.send` sends one approved, ready finding and its evidence to GitHub or Linear. Use it once, only when the user explicitly requests delivery of that finding. Use the configured tracker unless the user names another. Report the returned provider, issue number and link. Distinguish a newly delivered issue from an existing one using `alreadyPushed`. Delivery cannot be recalled. Do not suggest closing or deleting a ticket as a way to undo disclosure.
 
 To turn a reviewed Finding into a code change, offer the `fix-from-findings` skill.
 
