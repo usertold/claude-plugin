@@ -35,7 +35,7 @@ After reviewing and confirming the tree, publish it with the source commit in th
 ```sh
 test "$(scripts/directory-tree.sh origin/main)" = "$tree" &&
   release=$(git commit-tree "$tree" -p origin/directory -m "Release plugin from $(git rev-parse origin/main)") &&
-  git push origin "$release:refs/heads/directory"
+  git push origin "${release}:refs/heads/directory"
 ```
 
 Confirm the scanned commit, review result and live version in the Claude directory portal. Local validation covers a subset of its checks.
